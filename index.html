@@ -1,0 +1,1937 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전력지키미 | Power Guardian</title>
+<style>
+/* ===== CSS Reset & Base ===== */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAF8F5;--card:#FFFFFF;--border:#E2DDD5;
+  --green-900:#0F3D2E;--green-800:#145038;--green-700:#18664D;
+  --green-600:#1E7A5A;--green-500:#288969;--green-400:#3DA87D;
+  --green-300:#6DC4A0;--green-200:#A8DFC6;--green-100:#D8F1E2;--green-50:#EEF8F2;
+  --text-900:#18332C;--text-700:#3A5548;--text-500:#52685D;--text-400:#64776E;
+  --text-300:#8A9B92;
+  --warn:#9C531B;--warn-bg:#FFF4E5;
+  --danger:#943E31;--danger-bg:#FCE9E5;
+  --radius:14px;--radius-sm:8px;
+  --shadow:0 1px 3px rgba(15,61,46,.06),0 1px 2px rgba(15,61,46,.04);
+  --shadow-lg:0 4px 12px rgba(15,61,46,.08);
+  --font:'Pretendard',system-ui,'Malgun Gothic','맑은 고딕',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text-900);font:15px/1.65 var(--font);min-height:100vh}
+
+/* ===== Typography ===== */
+h1{font-size:28px;font-weight:800;letter-spacing:-1px}
+h2{font-size:20px;font-weight:700;margin:0 0 16px;color:var(--green-900)}
+h3{font-size:16px;font-weight:650;margin:0 0 10px;color:var(--green-800)}
+p{margin:6px 0}
+small,.muted{color:var(--text-400);font-size:13px}
+a{color:var(--green-700);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ===== Header ===== */
+.app-header{background:var(--green-900);color:#fff;padding:0 24px;height:56px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100}
+.app-header .logo{font-size:18px;font-weight:800;letter-spacing:-0.5px;white-space:nowrap}
+.app-header .logo span{font-size:11px;font-weight:500;letter-spacing:0;opacity:.7;margin-left:6px}
+.app-header .sdg{font-size:11px;background:rgba(255,255,255,.12);padding:3px 10px;border-radius:20px;white-space:nowrap}
+
+/* ===== Navigation ===== */
+.nav{display:flex;gap:2px;margin-left:auto;flex-shrink:0}
+.nav button{background:transparent;border:none;color:rgba(255,255,255,.65);font:14px/1 var(--font);font-weight:600;padding:8px 16px;border-radius:var(--radius-sm);cursor:pointer;white-space:nowrap;transition:all .15s}
+.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav button.active{background:rgba(255,255,255,.15);color:#fff}
+.mobile-menu-btn{display:none;background:transparent;border:none;color:#fff;font-size:22px;cursor:pointer;padding:6px;margin-left:auto}
+
+/* ===== Main ===== */
+main{max-width:1200px;margin:0 auto;padding:24px}
+.page{display:none}
+.page.active{display:block}
+
+/* ===== Cards ===== */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:18px;box-shadow:var(--shadow)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.card-title{font-size:16px;font-weight:700;color:var(--green-900)}
+
+/* ===== Metric Cards ===== */
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+.metric-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:box-shadow .2s}
+.metric-card:hover{box-shadow:var(--shadow-lg)}
+.metric-label{font-size:12px;font-weight:600;color:var(--text-400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.metric-value{font-size:28px;font-weight:800;color:var(--green-800);letter-spacing:-1px;line-height:1.2}
+.metric-sub{font-size:12px;color:var(--text-400);margin-top:4px}
+
+/* ===== Settings Grid ===== */
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+
+/* ===== Forms ===== */
+label{display:block;font-size:13px;font-weight:600;color:var(--text-500);margin-bottom:4px}
+label input{display:block;width:100%;margin-top:4px}
+.field label{margin-bottom:4px}
+.field select{display:block;width:100%}
+input,select,textarea{font:inherit;font-weight:400;line-height:1.4;border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;background:var(--card);color:var(--text-900);transition:border-color .15s}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2352685D' d='M2.5 4.5L6 8l3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px;cursor:pointer}
+select::picker-icon{display:none}
+input:focus,select:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(40,137,105,.12)}
+input[type=range]{border:none;padding:4px 0;accent-color:var(--green-600);box-shadow:none}
+input[type=range]:focus{box-shadow:none}
+input[type=checkbox]{width:auto;accent-color:var(--green-600)}
+input[type=file]{font-size:13px}
+
+/* ===== Buttons ===== */
+button{font:inherit;font-weight:650;border:none;border-radius:var(--radius-sm);padding:10px 18px;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+button:active{transform:scale(.97)}
+.btn-primary{background:var(--green-700);color:#fff}
+.btn-primary:hover{background:var(--green-600)}
+.btn-secondary{background:var(--green-100);color:var(--green-800)}
+.btn-secondary:hover{background:var(--green-200)}
+.btn-danger{background:var(--danger-bg);color:var(--danger)}
+.btn-danger:hover{background:#f9d4cd}
+.btn-sm{padding:6px 12px;font-size:13px}
+.btn-icon{padding:6px 10px;font-size:16px}
+
+/* ===== Toolbar ===== */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.toolbar label{margin:0}
+
+/* ===== Table ===== */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:950px}
+th{text-align:left;font-size:12px;font-weight:700;color:var(--text-400);text-transform:uppercase;letter-spacing:.3px;padding:10px 8px;border-bottom:2px solid var(--border);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid #f0ede8;vertical-align:middle}
+td input[type=number]{width:88px;padding:7px 8px;font-size:14px}
+td input[type=text]{width:120px;padding:7px 8px;font-size:14px}
+td select{padding:7px 24px 7px 8px;font-size:13px;width:82px;background-position:right 6px center}
+tr:hover{background:var(--green-50)}
+
+/* ===== Mobile Card Form ===== */
+.device-cards{display:none}
+.device-card-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.device-card-item .device-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.device-card-item .device-card-header strong{font-size:16px;color:var(--green-800)}
+.device-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.device-card-grid label{font-size:12px}
+.device-card-grid input,.device-card-grid select{font-size:14px;padding:8px}
+.device-card-grid select{min-width:0}
+.device-card-kwh{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:14px;font-weight:600;color:var(--green-700)}
+
+/* ===== Bar Chart ===== */
+.bar-row{margin:8px 0}
+.bar-label{font-size:13px;font-weight:600;margin-bottom:3px;display:flex;justify-content:space-between}
+.bar-track{height:14px;background:var(--green-50);border-radius:20px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:20px;transition:width .4s ease}
+
+/* ===== Donut Chart ===== */
+.chart-container{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:24px;padding:16px 0}
+.donut-wrap{position:relative;width:220px;height:220px;flex-shrink:0}
+.donut-wrap svg{width:100%;height:100%}
+.donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.donut-center .total-val{font-size:22px;font-weight:800;color:var(--green-800)}
+.donut-center .total-label{font-size:11px;color:var(--text-400)}
+.chart-legend{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.legend-item{display:flex;align-items:center;gap:8px}
+.legend-color{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+
+/* ===== Progress Bar ===== */
+.progress-wrap{margin:12px 0}
+.progress-bar{height:20px;background:#E8E4DD;border-radius:20px;overflow:hidden;position:relative}
+.progress-fill{height:100%;border-radius:20px;transition:width .4s ease;background:linear-gradient(90deg,var(--green-500),var(--green-400))}
+.progress-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;font-weight:700;color:var(--text-900)}
+
+/* ===== Tags ===== */
+.tag{display:inline-block;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600}
+.tag-green{background:var(--green-100);color:var(--green-800)}
+.tag-yellow{background:var(--warn-bg);color:var(--warn)}
+.tag-red{background:var(--danger-bg);color:var(--danger)}
+.tag-blue{background:#E5F0FF;color:#2855A0}
+
+/* ===== Status ===== */
+.status-box{padding:14px 18px;border-radius:var(--radius-sm);margin:12px 0;font-size:14px;font-weight:600}
+.status-success{background:var(--green-100);color:var(--green-800)}
+.status-warning{background:var(--warn-bg);color:var(--warn)}
+.status-info{background:#E5F0FF;color:#2855A0}
+
+/* ===== Tabs ===== */
+.tab-row{display:flex;gap:4px;margin-bottom:16px;border-bottom:2px solid var(--border);padding-bottom:0}
+.tab-btn{background:transparent;border:none;border-bottom:3px solid transparent;border-radius:0;padding:10px 18px;font-weight:600;color:var(--text-400);cursor:pointer;margin-bottom:-2px;transition:all .15s}
+.tab-btn.active{color:var(--green-700);border-bottom-color:var(--green-700)}
+.tab-btn:hover{color:var(--green-800)}
+
+/* ===== Split Grid ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* ===== Action Tips ===== */
+.tip-card{background:var(--green-50);border:1px solid var(--green-200);border-radius:var(--radius-sm);padding:14px 16px;margin:8px 0}
+.tip-card .tip-title{font-weight:700;font-size:14px;color:var(--green-800);margin-bottom:6px}
+.tip-card ul{margin:0;padding-left:18px;font-size:13px;color:var(--text-700);line-height:1.8}
+
+/* ===== Record Cards ===== */
+.record-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.record-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.record-meta{font-size:12px;color:var(--text-400)}
+.record-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.record-stat{text-align:center;padding:10px;background:var(--green-50);border-radius:var(--radius-sm)}
+.record-stat .stat-val{font-size:18px;font-weight:800;color:var(--green-700)}
+.record-stat .stat-label{font-size:11px;color:var(--text-400)}
+
+/* ===== Empty State ===== */
+.empty-state{text-align:center;padding:48px 24px;color:var(--text-400)}
+.empty-state .empty-icon{font-size:48px;margin-bottom:12px}
+.empty-state h3{color:var(--text-500);margin-bottom:8px}
+.empty-state p{font-size:14px;max-width:360px;margin:0 auto 16px}
+
+/* ===== Planner Devices ===== */
+.plan-device{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.plan-device-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.plan-device-name{font-weight:700;font-size:15px;color:var(--green-800)}
+.plan-device-controls{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.plan-device-controls label{font-size:12px}
+.plan-slider-row{display:flex;align-items:center;gap:10px}
+.plan-slider-row input[type=range]{flex:1}
+.plan-slider-val{min-width:50px;text-align:right;font-weight:700;font-size:14px;color:var(--green-700)}
+
+/* ===== Plan Result Cards ===== */
+.plan-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
+.plan-result-item{background:var(--green-50);border-radius:var(--radius-sm);padding:14px;text-align:center}
+.plan-result-val{font-size:22px;font-weight:800;color:var(--green-700)}
+.plan-result-label{font-size:12px;color:var(--text-400);margin-top:4px}
+
+/* ===== Info Section ===== */
+.info-section{font-size:13px;color:var(--text-500);line-height:1.8}
+.info-section a{color:var(--green-700)}
+
+/* ===== Footer ===== */
+footer{text-align:center;padding:24px 0 40px;color:var(--text-400);font-size:12px}
+
+/* ===== Grouped Bar Chart ===== */
+.grouped-bar-row{display:grid;grid-template-columns:100px 1fr;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.grouped-bars{display:flex;gap:2px;flex-direction:column}
+.grouped-bar{height:14px;border-radius:4px;min-width:2px;transition:width .4s}
+.grouped-bar-legend{display:flex;gap:16px;margin:10px 0;font-size:12px}
+.grouped-bar-legend span{display:flex;align-items:center;gap:4px}
+.grouped-bar-legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+
+/* ===== Stacked Bar ===== */
+.stacked-bar{display:flex;height:28px;border-radius:var(--radius-sm);overflow:hidden;margin:8px 0}
+.stacked-segment{transition:width .4s;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;min-width:0;overflow:hidden;white-space:nowrap}
+
+/* ===== Responsive ===== */
+.plan-slider-row input[type=range]{min-width:0;width:100%}
+.metric-value,.legend-item,.bar-label,.plan-device-name{overflow-wrap:anywhere;min-width:0}
+.plan-device-controls > div{min-width:0}
+.grouped-bar-legend{flex-wrap:wrap}
+input:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:900px){
+  .split{grid-template-columns:1fr}
+  .nav{display:none;flex-direction:column;position:absolute;top:56px;left:0;right:0;background:var(--green-900);padding:8px;box-shadow:var(--shadow-lg);z-index:99}
+  .nav.open{display:flex}
+  .nav button{text-align:left;padding:12px 16px}
+  .mobile-menu-btn{display:block}
+  main{padding:16px 12px}
+  h1{font-size:22px}
+  .metric-value{font-size:22px}
+  .device-cards{display:block}
+  .table-wrap{display:none}
+  .metrics-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .settings-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .settings-grid{grid-template-columns:1fr}
+  .app-header{padding:0 12px;gap:8px}
+  .app-header .logo span{display:none}
+  .plan-device-controls{grid-template-columns:1fr}
+  .record-stats{grid-template-columns:1fr 1fr}
+  .metrics-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ===== Guided experience ===== */
+:root{--bg:#f5f7f3;--border:#dce5dd}
+body{font-size:15px} main{max-width:1180px;padding:28px 24px 48px}
+.app-header{height:64px;padding:0 max(20px,calc((100vw - 1180px)/2));gap:12px}
+.app-header .logo{font-size:20px}.app-header .logo span{display:none}
+.nav button{padding:10px 13px}.nav button.active{background:#ffffff24}
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:24px}
+.journey button{display:flex;align-items:center;text-align:left;gap:10px;background:transparent;border:1px solid var(--border);color:var(--text-700);padding:12px;min-width:0;border-radius:12px;font-weight:600}
+.journey button[aria-current=step]{background:var(--green-900);color:#fff;border-color:var(--green-900)}
+.journey .step-num{display:grid;place-items:center;border-radius:50%;width:27px;height:27px;flex:none;background:var(--green-100);color:var(--green-900);font-size:13px;font-weight:800}
+.journey button[aria-current=step] .step-num{background:#fff;color:var(--green-900)}
+.journey small{display:block;font-size:11px;color:inherit;opacity:.8;font-weight:400}
+.welcome{background:var(--green-900);color:white;border-radius:20px;padding:36px;display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:center;margin-bottom:24px;overflow:hidden}
+.welcome h1{font-size:clamp(25px,3.4vw,38px);line-height:1.3;letter-spacing:-1.5px;margin:10px 0 12px;color:#fff}
+.welcome p{color:#d6e9df;max-width:530px;line-height:1.7}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.09em;color:var(--green-700)}.welcome .eyebrow{color:#a8dfc6}
+.welcome .btn-primary{background:#fff;color:var(--green-900)}.welcome .btn-secondary{background:#ffffff16;color:white;border:1px solid #ffffff50}
+.welcome-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.welcome-actions button{min-height:46px;justify-content:center}
+.hero-example{background:#ffffff10;border:1px solid #ffffff25;border-radius:15px;padding:20px}.hero-example p{font-size:13px}.hero-example strong{display:block;font-size:27px;color:#fff}.hero-example .example-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff25;padding-top:12px;margin-top:12px;font-size:13px;gap:8px}
+.section-intro{margin:0 0 18px}.section-intro h1{margin:4px 0;font-size:28px}.section-intro p{color:var(--text-500)}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.how-item{padding:20px;border:1px solid var(--border);background:white;border-radius:14px}.how-item b{display:block;color:var(--green-900);font-size:16px;margin:8px 0 4px}.how-item p{font-size:13px;color:var(--text-500);margin:0}
+.how-item .how-num{font-weight:800;color:var(--green-700);font-size:13px}
+.next-action{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--green-50);border:1px solid var(--green-200);padding:18px 22px;border-radius:14px;margin:18px 0;flex-wrap:wrap}.next-action strong{font-size:17px;color:var(--green-900)}.next-action p{font-size:13px;color:var(--text-500);margin:3px 0 0}.next-action button{min-height:44px;justify-content:center}.next-action button:disabled{opacity:.45;cursor:not-allowed}
+.settings-fold{margin:16px 0}.settings-fold summary,.device-advanced summary{cursor:pointer;font-weight:700;color:var(--green-800);padding:4px 0}.settings-fold[open] summary{margin-bottom:16px}.field-help{display:block;font-size:12px;color:var(--text-500);font-weight:400;margin-top:5px;line-height:1.5}
+.device-cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.table-wrap{display:none!important}.device-card-item{margin:0;min-width:0}.device-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.device-card-grid input:not([type=checkbox]),.device-card-grid select{width:100%;min-width:0;max-width:100%}.device-card-grid>label{min-width:0}.device-card-grid label{font-size:13px}.device-card-header input{min-width:0}.device-card-header strong{min-width:0;flex:1}.device-card-kwh{display:flex;justify-content:space-between;gap:8px;align-items:center}.device-advanced{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}.device-advanced .device-card-grid{margin-top:10px}.device-advanced summary{font-size:13px}.device-advanced .check-field{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.device-advanced .check-field input{margin:0}.device-advanced .check-field small{flex-basis:100%}
+.quick-add{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}.quick-add button{border:1px solid var(--green-200);background:var(--green-50);color:var(--green-800);font-size:13px;padding:8px 12px}.quick-add button:hover{background:var(--green-100)}
+.add-panel{padding:16px;background:#f7faf7;border:1px solid var(--border);border-radius:12px;margin:12px 0}.add-panel .toolbar{margin-bottom:0}.add-panel select{min-width:160px}.empty-devices{grid-column:1/-1;text-align:center;padding:30px 12px;color:var(--text-500)}
+#planner-empty{margin-bottom:16px}.planner-guide{margin:0 0 18px;padding:14px 16px;border-left:3px solid var(--green-500);background:var(--green-50);border-radius:0 8px 8px 0;color:var(--text-700);font-size:14px}
+#plan-save:disabled{opacity:.45;cursor:not-allowed}.metric-label{text-transform:none;letter-spacing:0}.metric-value{font-size:26px}.metrics-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.metric-card{min-width:0;padding:16px}.metric-value{overflow-wrap:anywhere}.metric-sub{line-height:1.5}.card-title{font-size:17px}.card{padding:22px}
+@media(max-width:900px){.app-header{padding:0 16px}.nav{top:64px}.welcome{grid-template-columns:1fr;padding:26px}.hero-example{display:none}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey small{display:none}.journey button{padding:9px 7px;gap:5px;font-size:12px}.journey .step-num{width:22px;height:22px;font-size:11px}main{padding:20px 14px 36px}.how-grid{gap:8px}.how-item{padding:13px}.how-item b{font-size:14px}.card{padding:18px}}
+@media(max-width:600px){.device-cards{grid-template-columns:1fr}.how-grid{grid-template-columns:1fr}.how-item{display:grid;grid-template-columns:34px 1fr;gap:0 8px;align-items:start}.how-item .how-num{grid-row:1/3}.how-item b{margin:0 0 4px}.journey button{flex-direction:column;justify-content:center;text-align:center;gap:4px}.journey{gap:5px;margin-bottom:18px}.welcome{padding:24px 20px}.welcome-actions button{flex:1 1 100%}.next-action button{width:100%}.metric-value{font-size:21px}.app-header .logo{font-size:18px}.app-header .sdg{font-size:10px}.section-intro h1{font-size:24px}.add-panel .toolbar{align-items:stretch}.add-panel .field{flex:1 1 100%}.add-panel .toolbar button{flex:1;justify-content:center}.plan-slider-row input{min-width:0}.plan-slider-row label{min-width:0!important}.card{padding:16px}}
+
+</style>
+</head>
+<body>
+
+<!-- ===== Header & Nav ===== -->
+<header class="app-header">
+  <div class="logo">전력지키미 <span>Power Guardian</span></div>
+  <div class="sdg">SDG 7.3</div>
+  <button class="mobile-menu-btn" id="menuBtn" aria-label="메뉴">☰</button>
+  <nav class="nav" id="navBar">
+    <button data-page="home" class="active">홈</button>
+    <button data-page="devices">우리집 가전</button>
+    <button data-page="analysis">절전 분석</button>
+    <button data-page="planner">절전 플래너</button>
+    <button data-page="records">실천 기록</button>
+  </nav>
+</header>
+
+<main>
+<nav class="journey" aria-label="이용 순서">
+  <button data-step="devices" onclick="navigateTo('devices')"><span class="step-num">1</span><span>가전 등록<small>우리집 사용 습관 입력</small></span></button>
+  <button data-step="analysis" onclick="navigateTo('analysis')"><span class="step-num">2</span><span>소비 진단<small>전력 사용량 확인</small></span></button>
+  <button data-step="planner" onclick="navigateTo('planner')"><span class="step-num">3</span><span>절전 계획<small>줄일 수 있는 양 계산</small></span></button>
+  <button data-step="records" onclick="navigateTo('records')"><span class="step-num">4</span><span>계획 저장<small>나중에 다시 확인</small></span></button>
+</nav>
+
+<!-- ===== PAGE: HOME ===== -->
+<div class="page active" id="page-home">
+
+  <section id="home-empty" style="display:none">
+    <div class="welcome">
+      <div><div class="eyebrow">우리집 에너지 절약 · SDG 7.3</div><h1>우리집 전기요금,<br>얼마나 줄일 수 있을까요?</h1><p>사용하는 가전제품과 하루 사용시간만 알려주세요. 예상 전기요금부터 생활에 맞는 절전 방법까지 알아볼 수 있어요.</p>
+      <div class="welcome-actions"><button class="btn-primary" onclick="navigateTo('devices')">우리집 가전 등록하기 →</button><button class="btn-secondary" onclick="loadDemo()">예시 가구로 체험하기</button></div></div>
+      <div class="hero-example"><div class="eyebrow">이런 결과를 확인할 수 있어요</div><p>예상 월 전기요금</p><strong>45,000원 → 39,000원</strong><div class="example-row"><span>예상 절약액</span><b>월 6,000원</b></div><p>서비스 이용 방법을 보여주는 가상의 예시입니다.</p></div>
+    </div>
+    <div class="how-grid"><div class="how-item"><span class="how-num">01</span><b>가전제품 고르기</b><p>냉장고, TV, 조명 등 우리집에서 쓰는 기기를 등록해요.</p></div><div class="how-item"><span class="how-num">02</span><b>전기 사용량 확인하기</b><p>어떤 기기가 전기를 많이 쓰는지 한눈에 확인해요.</p></div><div class="how-item"><span class="how-num">03</span><b>나에게 맞는 절전 계획</b><p>목표를 정하면 줄일 수 있는 사용시간을 알려줘요.</p></div></div>
+    <p id="extra-only-note" class="muted" style="display:none;margin-bottom:12px"></p>
+  </section>
+  <section id="home-ready" style="display:none">
+    <div class="section-intro"><div class="eyebrow">우리집 전력 리포트</div><h1>이번 달 전기 사용량을 확인하세요</h1><p id="home-context"></p></div>
+    <div class="next-action"><div><strong id="home-next-title">전기 사용량을 줄여볼까요?</strong><p id="home-next-copy">절전 목표를 정하고 맞춤 계획을 만들어 보세요.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-secondary" onclick="navigateTo('devices')">가전 수정</button><button class="btn-primary" onclick="navigateTo('planner')">절전 계획 만들기 →</button></div></div>
+  </section>
+  <div class="metrics-grid" id="metrics"></div>
+  <details class="card settings-fold" id="home-settings">
+    <summary>분석 설정 · 전기요금 및 기타 사용량</summary>
+    <div class="settings-grid">
+      <label>분석할 달 <input id="month" type="month"><span class="field-help">기본값은 이번 달입니다.</span></label>
+      <div class="field"><label for="voltage">전기 공급 방식</label><select id="voltage"><option value="low">주택용 저압</option><option value="high">주택용 고압</option></select><span class="field-help">전기요금 고지서에서 확인하세요. 모르면 기본값으로 체험할 수 있습니다.</span></div>
+      <label>등록하지 않은 기기의 월 사용량 (kWh) <input id="extra" type="number" min="0" max="100000" value="0"><span class="field-help">모르면 0으로 두세요. 등록한 기기와 중복 입력하지 마세요.</span></label>
+      <label>탄소 배출계수 (kgCO₂e/kWh) <input id="carbon" type="number" min="0" max="5" step="0.0001" value="0.4541"><span class="field-help">전력 사용에 따른 탄소배출 추정값입니다. 기본값 사용을 권장합니다.</span></label>
+    </div>
+    <p class="muted" style="margin-top:10px">등록된 기기와 기타 사용량을 합산합니다. 검침 기간 대신 선택한 달의 일수를 사용합니다.</p>
+  </details>
+
+  <!-- Charts -->
+  <div id="home-charts" style="display:none">
+    <div class="split">
+      <div class="card">
+        <div class="card-title">🍩 가전제품별 소비 비중</div>
+        <div class="chart-container">
+          <div class="donut-wrap"><svg id="donutSvg" viewBox="0 0 220 220"></svg>
+            <div class="donut-center"><div class="total-val" id="donutTotal"></div><div class="total-label">총 전력량</div></div>
+          </div>
+          <div class="chart-legend" id="donutLegend"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 가전제품별 소비량</div>
+        <div id="barChart"></div>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div class="card-title">🔌 가동전력 vs 대기전력</div>
+        <div id="powerRatioChart"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">💰 전기요금 상세</div>
+        <div id="billDetail"></div>
+        <p class="muted" style="margin-top:8px">복지 할인, 공동설비, 검침일 안분 등은 반영하지 않은 추정 요금입니다.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: DEVICES ===== -->
+<div class="page" id="page-devices">
+  <div class="section-intro"><div class="eyebrow">STEP 01 · 가전 등록</div><h1>우리집에서 어떤 가전을 사용하나요?</h1><p>사용하는 기기를 추가하고 수량과 하루 사용시간을 맞춰주세요. 소비전력을 모르면 기본 예시값으로 시작해도 됩니다.</p></div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">🏠 우리집 가전제품 관리</div></div>
+
+    <div class="add-panel"><h3>자주 사용하는 가전 추가</h3><div class="quick-add" id="quick-add"></div>
+    <div class="toolbar">
+      <div class="field"><label for="preset">다른 가전 선택</label><select id="preset"></select></div>
+      <button class="btn-primary btn-sm" id="addBtn">선택한 가전 추가 +</button>
+      <button class="btn-secondary btn-sm" id="customBtn">직접 입력</button>
+      <button class="btn-secondary btn-sm" id="demoBtn">예시 가구 불러오기</button>
+    </div>
+    </div>
+    <p class="muted">소비전력은 수정 가능한 예시값입니다. 제품 라벨 또는 측정값으로 수정하세요. 냉장고처럼 간헐적으로 동작하는 제품은 정격 소비전력이 아닌 24시간 평균 소비전력을 입력해 주세요.</p>
+
+    <!-- Desktop table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>기기</th><th>수량</th><th>가동 W</th><th>시간/일</th>
+            <th>대기 W</th><th>사용일/월</th><th>최대절감%</th>
+            <th>대기차단</th><th>필수도</th><th>월 kWh</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="deviceTable"></tbody>
+      </table>
+    </div>
+    <!-- Mobile cards -->
+    <div class="device-cards" id="deviceCards"></div>
+  </div>
+  <div class="next-action"><div><strong id="device-count">가전제품을 등록해 주세요</strong><p id="device-total">기기를 추가하면 예상 전력량을 계산할 수 있어요.</p></div><button class="btn-primary" id="device-next" onclick="navigateTo('analysis')">전기 사용량 분석하기 →</button></div>
+</div>
+
+<!-- ===== PAGE: ANALYSIS ===== -->
+<div class="page" id="page-analysis">
+  <div class="section-intro"><div class="eyebrow">STEP 02 · 소비 진단</div><h1>어디에서 전기를 많이 쓰고 있을까요?</h1><p>등록한 가전의 전력 사용량과 줄일 수 있는 부분을 확인해 보세요.</p></div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">🔍 절전 분석 — 전력 낭비 진단</div></div>
+    <div id="analysisEmpty" class="empty-state" style="display:none">
+      <div class="empty-icon">🔍</div>
+      <h3>분석할 가전제품이 없습니다</h3>
+      <p>가전제품을 등록하면 전력 소비 패턴을 분석해 드립니다.</p>
+      <button class="btn-primary" onclick="navigateTo('devices')">기기 등록하기</button>
+    </div>
+    <div id="analysisContent"></div>
+  </div>
+  <div class="next-action" id="analysis-next"><div><strong>이제 절전 목표를 정해볼까요?</strong><p>생활에 필요한 기기는 보호하고, 줄일 수 있는 사용량부터 찾아요.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-secondary" onclick="navigateTo('home')">전체 사용량 보기</button><button class="btn-primary" onclick="navigateTo('planner')">절전 계획 만들기 →</button></div></div>
+</div>
+
+<!-- ===== PAGE: PLANNER ===== -->
+<div class="page" id="page-planner">
+  <div class="section-intro"><div class="eyebrow">STEP 03 · 절전 계획</div><h1>전기 사용량을 얼마나 줄이고 싶나요?</h1><p>목표를 선택하면 등록한 가전의 사용시간과 대기전력을 바탕으로 계획을 추천해 드려요.</p></div>
+  <div id="planner-empty" class="card empty-state" style="display:none"><h3>먼저 우리집 가전을 등록해 주세요.</h3><p>기기 정보가 있어야 절전 계획을 계산할 수 있습니다.</p><button class="btn-primary" onclick="navigateTo('devices')">가전 등록하기 →</button></div>
+  <div class="card" id="planner-main">
+    <div class="card-header"><div class="card-title">📋 절전 플래너 — 목표 기반 절전 계획</div></div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="auto">자동 추천</button>
+      <button class="tab-btn" data-tab="manual">수동 시뮬레이션</button>
+    </div>
+
+    <!-- Auto Mode -->
+    <div id="tab-auto">
+      <p class="planner-guide" id="planner-guide"></p>
+      <div class="settings-grid" style="margin-bottom:14px">
+        <label>줄이고 싶은 전력 사용량 <strong id="goalText">10%</strong>
+          <input id="goal" type="range" min="0" max="50" value="10">
+        </label>
+        <div class="field">
+          <label for="strategy">추천 방식</label>
+          <select id="strategy">
+            <option value="comfort">생활 불편 최소화</option>
+            <option value="minDevice">변경 기기 수 최소화</option>
+            <option value="max">최대 절감 (목표 무관)</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="field-help" id="strategy-help" style="margin-bottom:12px"></p>
+      <div id="excludeDevices" style="margin-bottom:14px"></div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn-primary" id="optimizeBtn">🚀 맞춤 계획 계산</button>
+        <button class="btn-secondary" id="clearPlanBtn">🔄 계획 초기화</button>
+        <button class="btn-secondary" id="applyToManualBtn" style="display:none">🔧 수동 모드에서 수정</button>
+      </div>
+
+      <div id="planStatus"></div>
+      <div id="planResults"></div>
+    </div>
+
+    <!-- Manual Mode -->
+    <div id="tab-manual" style="display:none">
+      <p class="planner-guide">각 가전의 사용시간을 얼마나 줄일지 직접 조절해 보세요. 아래 예상 요금과 절감량이 바로 바뀝니다.</p>
+      <div id="manualStatus"></div>
+      <div id="manualDevices"></div>
+      <div id="manualResults"></div>
+    </div>
+
+    <!-- Savings Summary -->
+    <div class="card" style="margin-top:18px;background:var(--green-50);border-color:var(--green-200)">
+      <div class="card-title">📈 절전 효과 요약</div>
+      <div class="plan-result-grid" id="savingsSummary"></div>
+    </div>
+    <div class="next-action"><div><strong>이 계획을 기억해 둘까요?</strong><p>저장하면 나중에 실천 기록에서 다시 확인할 수 있어요.</p></div><button class="btn-primary" id="plan-save" onclick="if(planMode){$('recordBtn').click();navigateTo('records')}">절전 계획 저장하기 →</button></div>
+  </div>
+</div>
+
+<!-- ===== PAGE: RECORDS ===== -->
+<div class="page" id="page-records">
+  <div class="section-intro"><div class="eyebrow">STEP 04 · 실천 기록</div><h1>저장한 절전 계획을 확인하세요</h1><p>이전 계획을 다시 불러오거나 새로운 목표에 맞춰 계획을 만들어 보세요.</p></div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">📝 실천 기록 — 절전 계획 관리</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-primary btn-sm" id="recordBtn">💾 현재 계획 저장</button>
+        <button class="btn-secondary btn-sm" id="exportBtn">📤 JSON 백업</button>
+        <label class="btn-secondary btn-sm" style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;border-radius:var(--radius-sm);font-weight:650">
+          📥 복원 <input id="importFile" type="file" accept="application/json" style="display:none">
+        </label>
+        <button class="btn-danger btn-sm" id="resetBtn">🗑️ 전체 초기화</button>
+      </div>
+    </div>
+    <p class="muted">기록은 실제 측정 성과가 아닌 <strong>예상 절감 계획</strong>입니다. 브라우저 LocalStorage에 저장됩니다.</p>
+    <div id="recordsList"></div>
+  </div>
+
+  <!-- Info Section -->
+  <div class="card info-section">
+    <h3>계산 기준과 출처</h3>
+    <p>가동 전력량 = 수량 × 소비전력(W) × 일일 가동시간 × 사용일 ÷ 1,000. 대기전력은 나머지 시간에도 전원에 연결되어 있다고 가정합니다.</p>
+    <p><strong>전기요금:</strong> 주택용 전력 요금표 참고 (2026년 11월 공개 자료 기준 추정). 모든 분석 월에 같은 단가를 적용합니다. 저압·고압 누진제, 계절별 구간, 슈퍼유저 단가 적용.
+      기후환경요금 9원/kWh, 연료비조정요금 5원/kWh (2026년 4분기 참고값). 부가세 10%, 전력산업기반기금 2.7%.
+      <br><a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp" target="_blank" rel="noopener">한국전력 전기요금표</a> 참조. 고압 슈퍼유저 단가 601.3원/kWh 기준. <a href="https://www.ecokkorea.kr/energy-info/?bmode=view&amp;idx=175573550" target="_blank" rel="noopener">2026년 11월 요금 참고 자료</a>. 공식 고지서와의 완전한 일치는 보장하지 않습니다.</p>
+    <p><strong>탄소배출:</strong> <a href="https://www.ctis.re.kr/ko/downloadBbsFile.do?atchmnflNo=11944" target="_blank" rel="noopener">2024년 승인 국가 온실가스 배출계수</a> 소비단 0.4541 kgCO₂e/kWh. 명시적 기준값이며 최신 연도 계수가 아닐 수 있습니다.</p>
+    <p>가전 프리셋 및 절감 한도는 교육용 가정값이며 공식 측정 데이터가 아닙니다. 의료기기·필수 설비는 절전 대상으로 등록하지 마세요.</p>
+    <p><strong>미반영 항목:</strong> 복지 할인, 특수 계약(시간대별 계약 등), 공동설비 요금, 검침일 안분, TV 수신료</p>
+  </div>
+
+  <footer>POWER GUARDIAN · SDG 7.3 · 모든 계산은 기기 내부에서 수행됩니다.</footer>
+</div>
+
+</main>
+
+<script>
+'use strict';
+
+/* ===================================================================
+   SECTION 1: UTILITIES
+   =================================================================== */
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 1) => Number(n).toLocaleString('ko-KR', { maximumFractionDigits: d });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, Number(v) || 0));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
+const EPS = 1e-8;
+
+/* ===================================================================
+   SECTION 2: DATA — Presets & Eco-Action Tips
+   =================================================================== */
+// [name, watt, hours, standby, maxCutPct, canCutStandby, necessity, tips[]]
+const PRESETS = [
+  ['냉장고',       45,  24,   0,   0,  false, 'essential', ['문 여닫는 횟수를 줄이세요','적정 보관온도(냉장 3~5°C, 냉동 -18°C)를 유지하세요','뒷면과 벽 사이 간격을 10cm 이상 확보하세요','음식을 식힌 후 넣으세요']],
+  ['에어컨',      900,   5,   1,  25,  false, 'normal',    ['적정 설정온도(여름 26°C)를 유지하세요','불필요한 가동시간을 줄이세요','필터를 정기적으로 청소하세요','선풍기를 함께 사용하면 체감온도가 낮아집니다']],
+  ['TV',          100,   4, 0.5,  40,   true, 'normal',    ['시청하지 않는 시간에 전원을 차단하세요','밝기를 환경에 맞게 조절하세요','타이머 취침 기능을 활용하세요']],
+  ['데스크톱',    200,   5,   3,  30,   true, 'normal',    ['미사용 시 절전 모드 또는 종료하세요','모니터 자동 꺼짐을 10분으로 설정하세요','불필요한 주변기기 전원을 차단하세요']],
+  ['모니터',       35,   5, 0.5,  30,   true, 'normal',    ['사용하지 않을 때 전원을 꺼두세요','밝기를 적정 수준으로 낮추세요']],
+  ['LED 조명',     12,   6,   0,  35,  false, 'normal',    ['불필요한 공간의 조명을 소등하세요','자연광을 적극 활용하세요','센서 조명이나 타이머를 활용하세요']],
+  ['세탁기',      500,   1,   1,  15,   true, 'normal',    ['소량 세탁 횟수를 줄이고 모아서 세탁하세요','찬물 세탁을 활용하세요','적정 수위를 선택하세요']],
+  ['건조기',     1000,   1,   1,  30,   true, 'optional',  ['자연 건조를 우선 활용하세요','세탁물을 충분히 탈수한 후 사용하세요','필터를 정기적으로 청소하세요']],
+  ['전기밥솥',    100,   6,   1,  30,  false, 'normal',    ['보온 시간을 줄이세요','즉시 먹지 않을 밥은 소분 냉동하세요']],
+  ['전자레인지', 1100, 0.2,   2,  10,   true, 'normal',    ['사용하지 않을 때 플러그를 빼두세요','해동은 자연 해동을 활용하세요']],
+  ['전기포트',   1500, 0.2,   0,  15,  false, 'normal',    ['필요한 양만 끓이세요','보온 기능을 끄고 보온병을 활용하세요']],
+  ['공기청정기',   40,  12,   1,  20,  false, 'normal',    ['공기질이 좋을 때는 환기로 대체하세요','필터를 정기적으로 교체하세요']],
+  ['선풍기',       45,   6,   0,  25,  false, 'optional',  ['사용하지 않는 공간에서는 꺼두세요','에어컨과 함께 사용하면 효율적입니다']],
+  ['공유기',       10,  24,   0,   0,  false, 'essential', ['외출 시 꺼두기 어려운 필수 기기입니다']],
+  ['노트북',       60,   6,   1,  25,   true, 'normal',    ['사용하지 않을 때 절전 모드로 전환하세요','밝기를 적정 수준으로 낮추세요','외부 충전기를 분리하세요']],
+  ['게임기',      120,   3,   2,  40,   true, 'optional',  ['사용 후 반드시 전원을 꺼두세요','대기전력을 차단하세요']],
+  ['제습기',      250,   4,   1,  25,  false, 'normal',    ['습도가 낮을 때는 사용을 줄이세요','적정 습도(40~60%)를 유지하세요']],
+  ['전기장판',    100,   8,   0,  20,  false, 'optional',  ['취침 전에 미리 예열하고 수면 시 약하게 사용하세요','타이머를 활용하세요']],
+  ['청소기',      600, 0.3,   1,  15,   true, 'normal',    ['효율적인 동선으로 청소 시간을 줄이세요','필터를 정기적으로 청소하세요']],
+  ['식기세척기', 1200,   1,   1,  15,   true, 'optional',  ['모아서 한 번에 돌리세요','에코 모드를 활용하세요','건조 시 자연 건조를 활용하세요']]
+];
+
+const NECESSITY_LABELS = { essential: '필수', normal: '일반', optional: '선택' };
+const NECESSITY_COLORS = { essential: 'tag-red', normal: 'tag-blue', optional: 'tag-green' };
+
+/* ===================================================================
+   SECTION 3: ELECTRICITY RATE DATA
+   =================================================================== */
+// Residential reference rates; not a historical tariff database.
+// Climate-environment: 9 won/kWh, Fuel adjustment: 5 won/kWh (2026 Q4 reference).
+const RATE = {
+  low: {
+    base:    [910, 1600, 7300],     // by tier (1,2,3)
+    usage:   [120.0, 214.6, 307.3], // by tier normal
+    superUser: 736.2                // super-user tier (>1000kWh)
+  },
+  high: {
+    base:    [730, 1260, 6060],
+    usage:   [105.0, 174.0, 242.3],
+    superUser: 601.3
+  },
+  climate: 9,    // 원/kWh
+  fuel: 5,       // 원/kWh
+  vatRate: 0.10,
+  fundRate: 0.027,
+  minCharge: { low: 1000, high: 0 },
+  // Summer months (Jul, Aug): tier boundaries shift
+  // Super-user months: summer (7,8) + winter (12,1,2) for >1000kWh
+  asOf: '2026년 11월 참고 단가 (모든 분석 월에 고정 적용)',
+  source: '한국전력 주택용 전력 요금표'
+};
+
+// Carbon emission factor
+const DEFAULT_CARBON = 0.4541; // kgCO2e/kWh, 2024 approved national GHG emission factor
+
+/* ===================================================================
+   SECTION 4: STATE
+   =================================================================== */
+const now = new Date();
+const defaultMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+
+let state = {
+  month: defaultMonth,
+  voltage: 'low',
+  extra: 0,
+  carbon: DEFAULT_CARBON,
+  goal: 10,
+  strategy: 'comfort',
+  devices: [],
+  history: [],
+  excludedIds: [],
+  version: 2
+};
+
+let plan = Object.create(null); // { deviceId: { r: number, off: boolean } }
+let planMode = null; // auto / manual / null
+let currentTab = 'auto';
+let currentPage = 'home';
+
+/* ===================================================================
+   SECTION 5: HELPERS
+   =================================================================== */
+function getDaysInMonth() {
+  const [y, m] = state.month.split('-').map(Number);
+  return new Date(y, m, 0).getDate();
+}
+
+function getMonth() {
+  return +state.month.slice(5);
+}
+
+function isSummer() {
+  const m = getMonth();
+  return m === 7 || m === 8;
+}
+
+function isSuperUserMonth() {
+  const m = getMonth();
+  return m === 7 || m === 8 || m === 12 || m <= 2;
+}
+
+function makeDevice(p) {
+  return {
+    id: uid(), name: p[0], w: p[1], h: p[2], s: p[3],
+    cap: p[4], cut: p[5], q: 1, d: getDaysInMonth(),
+    necessity: p[6] || 'normal',
+    tips: p[7] || []
+  };
+}
+
+function normalizeDevice(d) {
+  return {
+    id: d.id || uid(),
+    name: String(d.name || '기기').slice(0, 80),
+    w: clamp(d.w, 0, 100000),
+    h: clamp(d.h, 0, 24),
+    s: clamp(d.s, 0, 100000),
+    q: Math.round(clamp(d.q, 1, 100)),
+    d: Math.round(clamp(d.d, 0, 31)),
+    cap: clamp(d.cap, 0, 100),
+    cut: d.cut === true,
+    necessity: ['essential', 'normal', 'optional'].includes(d.necessity) ? d.necessity : 'normal',
+    tips: Array.isArray(d.tips) ? d.tips : (findPresetTips(d.name) || [])
+  };
+}
+
+function findPresetTips(name) {
+  const p = PRESETS.find(x => x[0] === name);
+  return p ? p[7] : [];
+}
+
+/* ===================================================================
+   SECTION 6: CALCULATION ENGINE
+   =================================================================== */
+
+/** Energy for a single device entry */
+function energy(d, h, off) {
+  if (h === undefined) h = d.h;
+  if (off === undefined) off = false;
+  const D = getDaysInMonth();
+  const useDays = Math.min(d.d, D);
+  const activeHours = h * useDays;
+  const standbyHours = 24 * D - activeHours;
+  const activeEnergy = d.q * d.w * activeHours / 1000;
+  const standbyEnergy = off ? 0 : d.q * d.s * Math.max(0, standbyHours) / 1000;
+  return activeEnergy + standbyEnergy;
+}
+
+/** Active energy only */
+function activeEnergy(d) {
+  const D = getDaysInMonth();
+  return d.q * d.w * d.h * Math.min(d.d, D) / 1000;
+}
+
+/** Standby energy only */
+function standbyEnergy(d) {
+  const D = getDaysInMonth();
+  const activeHours = d.h * Math.min(d.d, D);
+  const standbyHours = 24 * D - activeHours;
+  return d.q * d.s * Math.max(0, standbyHours) / 1000;
+}
+
+/** Total consumption before savings */
+function totalEnergy() {
+  return state.extra + state.devices.reduce((s, d) => s + energy(d), 0);
+}
+
+/** Total consumption after plan */
+function afterEnergy() {
+  return state.extra + state.devices.reduce((s, d) => {
+    const p = plan[d.id] || { r: 0, off: false };
+    const newH = d.h * (1 - p.r / 100);
+    return s + energy(d, newH, p.off === true && d.cut);
+  }, 0);
+}
+
+/** Total standby energy */
+function totalStandby() {
+  return state.devices.reduce((s, d) => s + standbyEnergy(d), 0);
+}
+
+/** Total active energy */
+function totalActive() {
+  return state.devices.reduce((s, d) => s + activeEnergy(d), 0);
+}
+
+/** Electricity bill calculation — per spec §4.2 */
+function calcBill(kWh) {
+  const v = state.voltage;
+  const r = RATE[v];
+  const summer = isSummer();
+  const superMonth = isSuperUserMonth();
+
+  // Tier boundaries
+  const tier1Max = summer ? 300 : 200;
+  const tier2Max = summer ? 450 : 400;
+
+  // Base fee: determined by which tier the total falls into
+  let baseFee;
+  if (kWh <= tier1Max) baseFee = r.base[0];
+  else if (kWh <= tier2Max) baseFee = r.base[1];
+  else baseFee = r.base[2];
+
+  // Usage fee: progressive
+  let usageFee = 0;
+  usageFee += Math.min(kWh, tier1Max) * r.usage[0];
+  usageFee += Math.min(Math.max(kWh - tier1Max, 0), tier2Max - tier1Max) * r.usage[1];
+
+  if (superMonth) {
+    // 3단계: tier2Max+1 ~ 1000kWh
+    usageFee += Math.min(Math.max(kWh - tier2Max, 0), 1000 - tier2Max) * r.usage[2];
+    // 슈퍼유저: 1000kWh 초과
+    usageFee += Math.max(kWh - 1000, 0) * r.superUser;
+  } else {
+    // No super-user tier — all above tier2Max is tier 3
+    usageFee += Math.max(kWh - tier2Max, 0) * r.usage[2];
+  }
+
+  const climateFee = kWh * RATE.climate;
+  const fuelFee = kWh * RATE.fuel;
+
+  // Subtotal
+  let sub = baseFee + usageFee + climateFee + fuelFee;
+
+  // Minimum charge (low only: 1000원)
+  const minCharge = RATE.minCharge[v];
+  sub = Math.max(sub, minCharge);
+  sub = Math.floor(sub); // 원 미만 절사
+
+  const vat = Math.round(sub * RATE.vatRate); // 부가세: 반올림
+  const fund = Math.floor(sub * RATE.fundRate / 10) * 10; // 기금: 10원 미만 절사
+  const total = Math.floor((sub + vat + fund) / 10) * 10; // 최종: 10원 미만 절사
+
+  return {
+    base: baseFee,
+    usage: Math.round(usageFee),
+    climate: Math.round(climateFee),
+    fuel: Math.round(fuelFee),
+    sub,
+    vat,
+    fund,
+    total
+  };
+}
+
+/** Carbon emission */
+function carbonEmission(kWh) {
+  return kWh * state.carbon;
+}
+
+/** Shared constraints and exact per-device savings. */
+function allowedCap(d, off = d.cut) {
+  if (state.excludedIds.includes(d.id) || d.necessity === 'essential' || d.d === 0 || d.h === 0) return 0;
+  return d.w > (off && d.cut ? 0 : d.s) ? d.cap : 0;
+}
+function savingFor(d, p) {
+  return energy(d) - energy(d, d.h * (1 - p.r / 100), p.off);
+}
+function cleanAction(d, raw) {
+  if (!raw || state.excludedIds.includes(d.id)) return {r:0, off:false};
+  let off = raw.off === true && d.cut;
+  const r = clamp(raw.r, 0, allowedCap(d, off));
+  if (off && d.s * (24 * getDaysInMonth() - d.h * (1-r/100) * Math.min(d.d,getDaysInMonth())) * d.q / 1000 <= EPS) off = false;
+  const p = {r, off};
+  return savingFor(d,p) > EPS ? p : {r:0,off:false};
+}
+function bestAction(d) {
+  return cleanAction(d, {r: allowedCap(d), off:d.cut});
+}
+function maxSaving(d) { return Math.max(0, savingFor(d,bestAction(d))); }
+function maxSavingRate() {
+  const t = totalEnergy();
+  return t > EPS ? Math.min(100, state.devices.reduce((s,d)=>s+maxSaving(d),0)/t*100) : 0;
+}
+function sanitizePlan(raw = plan) {
+  const out = Object.create(null);
+  for (const d of state.devices) {
+    if (!Object.hasOwn(raw,d.id)) continue;
+    const p = cleanAction(d,raw[d.id]);
+    if (p.r || p.off) out[d.id]=p;
+  }
+  return out;
+}
+function clearPlan() { plan = Object.create(null); planMode = null; }
+function putAction(d,p) {
+  const a = cleanAction(d,p);
+  if (a.r || a.off) plan[d.id]=a; else delete plan[d.id];
+}
+function partialAction(d, target, off) {
+  // Savings is affine in the runtime reduction fraction for fixed off.
+  const base = savingFor(d,{r:0,off});
+  const cap = allowedCap(d,off);
+  const gain = savingFor(d,{r:cap,off})-base;
+  const r = target <= base + EPS || gain <= EPS ? 0 : Math.min(cap, Math.ceil((target-base)/gain*cap*10 - 1e-9)/10);
+  return cleanAction(d,{r,off});
+}
+/* ===================================================================
+   SECTION 7: RECOMMENDATION ALGORITHM
+   =================================================================== */
+function runOptimize() {
+  clearPlan(); planMode='auto';
+  const t=totalEnergy();
+  if (t <= EPS) return;
+  const candidates=state.devices.map(d=>({d,p:bestAction(d),gain:maxSaving(d)})).filter(x=>x.gain>EPS);
+  if (state.strategy==='max') { for(const x of candidates) putAction(x.d,x.p); return; }
+  let remaining=t*state.goal/100;
+  if (remaining <= EPS) return;
+  if(state.strategy==='minDevice') {
+    candidates.sort((a,b)=>b.gain-a.gain);
+    for(const {d,p,gain} of candidates) {
+      if(remaining<=EPS) break;
+      const chosen=gain<=remaining+EPS?p:partialAction(d,remaining,p.off);
+      putAction(d,chosen); remaining-=savingFor(d,chosen);
+    }
+    return;
+  }
+  // Standby first, then optional before normal, then largest incremental gain.
+  const standby=candidates.map(({d})=>({d,gain:d.cut?standbyEnergy(d):0})).filter(x=>x.gain>EPS).sort((a,b)=>b.gain-a.gain);
+  for(const {d,gain} of standby) { if(remaining<=EPS) return; putAction(d,{r:0,off:true}); remaining-=gain; }
+  const priority={optional:0,normal:1,essential:2};
+  candidates.sort((a,b)=>(priority[a.d.necessity]??1)-(priority[b.d.necessity]??1) || b.gain-a.gain);
+  for(const {d,p,gain} of candidates) {
+    if(remaining<=EPS) break;
+    const existing=plan[d.id]||{r:0,off:false};
+    const prior=savingFor(d,existing);
+    if(gain-prior<=EPS) continue;
+    const chosen=partialAction(d,remaining+prior,p.off);
+    putAction(d,chosen); remaining-=savingFor(d,chosen)-prior;
+  }
+}
+
+
+/* ===================================================================
+   SECTION 8: DATA PERSISTENCE
+   =================================================================== */
+const STORAGE_KEY = 'guardian-v2';
+const V1_KEY = 'guardian-v1';
+
+function snapshot() { return {...state, plan, planMode}; }
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY,JSON.stringify(snapshot())); }
+  catch(e) { console.warn('저장 실패:',e); }
+}
+const validMonth = x => typeof x==='string' && /^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(x);
+const obj = x => x!==null && typeof x==='object' && !Array.isArray(x);
+function requireValid(ok,msg) { if(!ok) throw new Error(msg); }
+function numberField(x,lo,hi,label,integer=false) {
+  requireValid(typeof x==='number' && Number.isFinite(x) && x>=lo && x<=hi && (!integer||Number.isInteger(x)),label+' 범위 오류'); return x;
+}
+function validId(x) { return typeof x==='string' && /^[a-zA-Z0-9_-]{1,100}$/.test(x) && !['__proto__','constructor','prototype'].includes(x); }
+function checkedDevices(list) {
+  requireValid(Array.isArray(list)&&list.length<=300,'기기 목록 오류');
+  const ids=new Set();
+  return list.map(d=>{
+    requireValid(obj(d)&&validId(d.id)&&!ids.has(d.id),'기기 ID 오류 또는 중복'); ids.add(d.id);
+    requireValid(typeof d.name==='string'&&d.name.length<=80,'기기명 오류');
+    for(const [k,lo,hi,int] of [['w',0,100000],['h',0,24],['s',0,100000],['q',1,100,true],['d',0,31,true],['cap',0,100]]) numberField(d[k],lo,hi,k,int);
+    requireValid(typeof d.cut==='boolean','대기차단 값 오류');
+    requireValid(d.necessity===undefined||['essential','normal','optional'].includes(d.necessity),'필수도 오류');
+    requireValid(d.tips===undefined||(Array.isArray(d.tips)&&d.tips.length<=100&&d.tips.every(t=>typeof t==='string'&&t.length<=1000)),'절전 행동 오류');
+    return normalizeDevice({...d,necessity:d.necessity||PRESETS.find(p=>p[0]===d.name)?.[6]||'normal'});
+  });
+}
+function checkedPlan(raw,ids) {
+  requireValid(obj(raw),'절전 계획 형식 오류');
+  const out=Object.create(null);
+  for(const [id,p] of Object.entries(raw)) {
+    requireValid(validId(id)&&ids.has(id)&&obj(p),'절전 계획 ID 오류');
+    numberField(p.r,0,100,'가동시간 절감률'); requireValid(typeof p.off==='boolean','대기차단 값 오류'); out[id]={r:p.r,off:p.off};
+  }
+  return out;
+}
+function checkedHistory(list) {
+  requireValid(Array.isArray(list)&&list.length<=100,'기록 목록 오류');
+  return list.map(rec=>{
+    requireValid(obj(rec)&&typeof rec.date==='string'&&rec.date.length<=100,'기록 날짜 오류');
+    const out={date:rec.date,delta:numberField(rec.delta,-1e12,1e12,'기록 절감량'),money:numberField(rec.money,-1e15,1e15,'기록 요금')};
+    if(rec.month!==undefined){requireValid(validMonth(rec.month),'기록 분석 월 오류');out.month=rec.month;}
+    for(const [k,lo,hi] of [['goalPct',0,50],['achievedPct',-1e12,100],['carbonSaved',-1e13,1e13],['extra',0,100000],['carbon',0,5]]) if(rec[k]!==undefined) out[k]=numberField(rec[k],lo,hi,k);
+    if(rec.voltage!==undefined){requireValid(['low','high'].includes(rec.voltage),'기록 공급 방식 오류');out.voltage=rec.voltage;}
+    if(rec.strategy!==undefined){requireValid(['comfort','minDevice','max'].includes(rec.strategy),'기록 추천 방식 오류');out.strategy=rec.strategy;}
+    if(rec.devices!==undefined||rec.planDetails!==undefined){
+      out.devices=checkedDevices(rec.devices); requireValid(validMonth(rec.month),'상세 기록 분석 월 오류');
+      requireValid(Array.isArray(rec.planDetails)&&rec.planDetails.length===out.devices.length,'상세 기록 형식 오류');
+      out.planDetails=rec.planDetails.map((pd,i)=>{
+        requireValid(obj(pd)&&typeof pd.name==='string'&&pd.name===out.devices[i].name,'상세 기록 기기 오류');
+        if(pd.id!==undefined) requireValid(pd.id===out.devices[i].id,'상세 기록 ID 오류');
+        for(const k of ['q','w','h','s','d','cap','cut','necessity']) if(pd[k]!==undefined) requireValid(pd[k]===out.devices[i][k],'상세 기록 '+k+' 불일치');
+        if(pd.tips!==undefined) requireValid(Array.isArray(pd.tips)&&pd.tips.every(t=>typeof t==='string'&&t.length<=1000),'상세 기록 절전 행동 오류');
+        numberField(pd.r,0,100,'기록 절감률'); requireValid(typeof pd.off==='boolean','기록 대기차단 오류');
+        return {...out.devices[i],r:pd.r,off:pd.off,saving:numberField(pd.saving,-1e12,1e12,'기록 기기 절감량')};
+      });
+      const ids=new Set(out.devices.map(d=>d.id));
+      requireValid(rec.excludedIds===undefined||(Array.isArray(rec.excludedIds)&&rec.excludedIds.every(id=>ids.has(id))),'기록 제외 기기 오류');
+      out.excludedIds=[...new Set(rec.excludedIds||[])];
+    }
+    return out;
+  });
+}
+function prepareState(data) {
+  requireValid(obj(data)&&Array.isArray(data.devices),'잘못된 데이터');
+  requireValid(data.version===undefined||[1,2].includes(data.version),'지원하지 않는 백업 버전');
+  requireValid(validMonth(data.month),'분석 월 오류');
+  requireValid(['low','high'].includes(data.voltage),'공급 방식 오류');
+  const devices=checkedDevices(data.devices), ids=new Set(devices.map(d=>d.id));
+  const excluded=data.excludedIds||[];
+  // Old v2 could keep deleted IDs; discard them without breaking compatibility.
+  requireValid(Array.isArray(excluded)&&excluded.every(validId),'제외 기기 형식 오류');
+  requireValid(data.strategy===undefined||['comfort','minDevice','max'].includes(data.strategy),'추천 방식 오류');
+  requireValid(data.planMode===undefined||data.planMode===null||['auto','manual'].includes(data.planMode),'계획 모드 오류');
+  const next={month:data.month,voltage:data.voltage,extra:numberField(data.extra,0,100000,'기타 전력량'),carbon:numberField(data.carbon,0,5,'배출계수'),goal:numberField(data.goal,0,50,'목표'),strategy:data.strategy||'comfort',devices,history:checkedHistory(data.history??[]),excludedIds:[...new Set(excluded.filter(id=>ids.has(id)))],version:2};
+  return {next,raw:checkedPlan(data.plan??{},ids),mode:data.planMode??(Object.keys(data.plan??{}).length?'manual':null)};
+}
+function commitState(prepared) {
+  state=prepared.next; plan=sanitizePlan(prepared.raw); planMode=prepared.mode;
+}
+function loadState(data) { commitState(prepareState(data)); }
+
+
+function migrateV1(data) {
+  // v1 had same structure but no necessity/tips/strategy/excludedIds
+  if (data && Array.isArray(data.devices)) {
+    data.devices = data.devices.map(d => {
+      if (!d.necessity) {
+        const preset = PRESETS.find(p => p[0] === d.name);
+        d.necessity = preset ? preset[6] : 'normal';
+        d.tips = preset ? preset[7] : [];
+      }
+      return d;
+    });
+    data.version = 2;
+    return data;
+  }
+  return null;
+}
+
+// Initial load
+(function initLoad() {
+  try {
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      loadState(JSON.parse(raw));
+      return;
+    }
+    // Try v1 migration
+    raw = localStorage.getItem(V1_KEY);
+    if (raw) {
+      const v1 = migrateV1(JSON.parse(raw));
+      if (v1) {
+        loadState(v1);
+        saveState();
+      }
+    }
+  } catch (e) {
+    console.warn('데이터 로드 실패:', e);
+  }
+})();
+
+/* ===================================================================
+   SECTION 9: CHART COLORS
+   =================================================================== */
+const CHART_COLORS = [
+  '#1E7A5A', '#288969', '#3DA87D', '#6DC4A0', '#A8DFC6',
+  '#145038', '#0F3D2E', '#4DB38C', '#85D1B0', '#C5E8D5',
+  '#2E8B6E', '#5FBF98', '#7CCFAC', '#3A9C7E', '#50B390',
+  '#1B6B4F', '#3DA870', '#62C195', '#8AD5B6', '#B0E3CC'
+];
+
+/* ===================================================================
+   SECTION 10: RENDERING — Navigation
+   =================================================================== */
+function navigateTo(page) {
+  currentPage = page;
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  $('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.page === page);
+  });
+  // Close mobile menu
+  $('navBar').classList.remove('open');
+  // Render current page
+  renderAll();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+// Nav click handlers
+document.querySelectorAll('.nav button[data-page]').forEach(btn => {
+  btn.addEventListener('click', () => navigateTo(btn.dataset.page));
+});
+$('menuBtn').addEventListener('click', () => {
+  $('navBar').classList.toggle('open');
+});
+
+/* ===================================================================
+   SECTION 11: RENDERING — Home Dashboard
+   =================================================================== */
+function renderHome() {
+  syncSettings();
+  const t = totalEnergy();
+  const D = getDaysInMonth();
+  const b = calcBill(t);
+  const stand = totalStandby();
+  const maxRate = maxSavingRate();
+
+  const hasDevices = state.devices.length > 0;
+  $('home-ready').style.display=hasDevices?'':'none';
+  $('metrics').style.display=hasDevices?'':'none';
+  $('extra-only-note').style.display=!hasDevices&&state.extra>0?'':'none';
+  $('extra-only-note').textContent='기타 사용량 '+fmt(state.extra)+' kWh가 입력되어 있습니다. 가전을 등록하면 함께 분석됩니다.';
+  $('home-context').textContent=state.month.replace('-', '년 ')+'월 · 등록한 가전 '+state.devices.length+'개 · 입력값을 바탕으로 한 예상 결과';
+  $('home-next-copy').textContent='현재 조건에서 최대 '+fmt(maxRate)+'%까지 줄일 수 있어요. 목표에 맞는 절전 계획을 만들어 보세요.';
+  $('home-empty').style.display = hasDevices ? 'none' : '';
+  $('home-charts').style.display = hasDevices ? '' : 'none';
+
+  // Metrics
+  $('metrics').innerHTML = [
+    metricCard('월간 예상 전력 소비량', fmt(t) + ' kWh', '일평균 ' + fmt(t / D) + ' kWh'),
+    metricCard('월간 예상 전기요금', fmt(b.total, 0) + ' 원', '연간 환산 약 ' + fmt(b.total * 12, 0) + ' 원 (동일 사용 패턴 가정)'),
+    metricCard('월간 대기전력 소비량', fmt(stand) + ' kWh', t > 0 ? fmt(100 * stand / t) + '% 비중' : '-'),
+    metricCard('월간 예상 탄소배출량', fmt(carbonEmission(t)) + ' kgCO₂e', '배출계수 ' + state.carbon + ' kgCO₂e/kWh'),
+    metricCard('최대 전력 절감률', fmt(maxRate) + ' %', '현재 조건에서 가능한 최대 절감')
+  ].join('');
+
+  if (!hasDevices) return;
+
+  // Donut chart
+  renderDonut(t);
+
+  // Bar chart (descending)
+  renderBarChart(t);
+
+  // Power ratio (active vs standby)
+  renderPowerRatio();
+
+  // Bill detail
+  renderBillDetail(b);
+}
+
+function metricCard(label, value, sub) {
+  return `<div class="metric-card"><div class="metric-label">${label}</div><div class="metric-value">${value}</div><div class="metric-sub">${sub}</div></div>`;
+}
+
+function renderDonut(total) {
+  const items = state.devices.map(d => ({ name: d.name, val: energy(d) }));
+  if (state.extra > 0) items.push({ name: '기타', val: state.extra });
+  items.sort((a, b) => b.val - a.val);
+
+  const svg = $('donutSvg');
+  const cx = 110, cy = 110, R = 80, r = 55;
+  let paths = '';
+  let legendHtml = '';
+
+  if (total < EPS) {
+    svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#E8E4DD"/>`;
+    $('donutTotal').textContent = '0 kWh';
+    $('donutLegend').innerHTML = '';
+    return;
+  }
+
+  let startAngle = -90;
+  items.forEach((item, i) => {
+    const pct = item.val / total;
+    if (pct <= 0) return;
+    const angle = pct * 360;
+    const endAngle = startAngle + angle;
+    const color = CHART_COLORS[i % CHART_COLORS.length];
+
+    const x1 = cx + R * Math.cos(startAngle * Math.PI / 180);
+    const y1 = cy + R * Math.sin(startAngle * Math.PI / 180);
+    const x2 = cx + R * Math.cos(endAngle * Math.PI / 180);
+    const y2 = cy + R * Math.sin(endAngle * Math.PI / 180);
+    const x3 = cx + r * Math.cos(endAngle * Math.PI / 180);
+    const y3 = cy + r * Math.sin(endAngle * Math.PI / 180);
+    const x4 = cx + r * Math.cos(startAngle * Math.PI / 180);
+    const y4 = cy + r * Math.sin(startAngle * Math.PI / 180);
+    const large = angle > 180 ? 1 : 0;
+
+    if(pct >= 1-EPS) paths += `<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${color}" stroke-width="${R-r}"/>`;
+    else paths += `<path d="M${x1},${y1} A${R},${R} 0 ${large},1 ${x2},${y2} L${x3},${y3} A${r},${r} 0 ${large},0 ${x4},${y4} Z" fill="${color}"/>`;
+    legendHtml += `<div class="legend-item"><div class="legend-color" style="background:${color}"></div>${esc(item.name)} · ${fmt(item.val)} kWh (${fmt(pct * 100)}%)</div>`;
+    startAngle = endAngle;
+  });
+
+  svg.innerHTML = paths;
+  $('donutTotal').textContent = fmt(total) + ' kWh';
+  $('donutLegend').innerHTML = legendHtml;
+}
+
+function renderBarChart(total) {
+  const items = state.devices.map(d => ({ name: d.name, val: energy(d) }));
+  if (state.extra > 0) items.push({ name: '기타', val: state.extra });
+  items.sort((a, b) => b.val - a.val);
+
+  const maxVal = items.length ? items[0].val : 1;
+  $('barChart').innerHTML = items.map((item, i) => {
+    const pct = maxVal > 0 ? (item.val / maxVal * 100) : 0;
+    const color = CHART_COLORS[i % CHART_COLORS.length];
+    return `<div class="bar-row">
+      <div class="bar-label"><span>${esc(item.name)}</span><span>${fmt(item.val)} kWh</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function renderPowerRatio() {
+  const active = totalActive();
+  const standby = totalStandby();
+  const total = active + standby;
+
+  if (total < EPS) {
+    $('powerRatioChart').innerHTML = '<p class="muted">데이터가 없습니다.</p>';
+    return;
+  }
+
+  const activePct = (active / total * 100);
+  const standbyPct = (standby / total * 100);
+
+  $('powerRatioChart').innerHTML = `
+    <div class="stacked-bar">
+      <div class="stacked-segment" style="width:${activePct}%;background:var(--green-600)">${activePct > 10 ? fmt(activePct) + '%' : ''}</div>
+      <div class="stacked-segment" style="width:${standbyPct}%;background:var(--green-200);color:var(--green-800)">${standbyPct > 10 ? fmt(standbyPct) + '%' : ''}</div>
+    </div>
+    <div class="grouped-bar-legend">
+      <span><i style="background:var(--green-600)"></i> 가동전력 ${fmt(active)} kWh (${fmt(activePct)}%)</span>
+      <span><i style="background:var(--green-200)"></i> 대기전력 ${fmt(standby)} kWh (${fmt(standbyPct)}%)</span>
+    </div>
+
+    <div style="margin-top:16px">
+    ${state.devices.map((d, idx) => {
+      const a = activeEnergy(d);
+      const s = standbyEnergy(d);
+      const dt = a + s;
+      if (dt < EPS) return '';
+      const aP = a / dt * 100;
+      const sP = s / dt * 100;
+      const color = CHART_COLORS[idx % CHART_COLORS.length];
+      return `<div class="grouped-bar-row">
+        <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(d.name)}">${esc(d.name)}</span>
+        <div>
+          <div style="display:flex;gap:2px">
+            <div class="grouped-bar" style="width:${aP}%;background:${color}"></div>
+            <div class="grouped-bar" style="width:${sP}%;background:${color};opacity:.3"></div>
+          </div>
+          <div style="font-size:11px;color:var(--text-400)">${fmt(a)} + ${fmt(s)} = ${fmt(dt)} kWh</div>
+        </div>
+      </div>`;
+    }).join('')}
+    </div>
+  `;
+}
+
+function renderBillDetail(b) {
+  const items = [
+    ['기본요금', b.base],
+    ['전력량요금', b.usage],
+    ['기후환경요금', b.climate],
+    ['연료비조정요금', b.fuel],
+    ['소계', b.sub],
+    ['부가가치세 (10%)', b.vat],
+    ['전력산업기반기금 (2.7%)', b.fund],
+    ['청구 예상액', b.total]
+  ];
+  $('billDetail').innerHTML = items.map(([k, v], i) => {
+    const bold = i >= items.length - 1;
+    return `<p style="display:flex;justify-content:space-between;padding:4px 0;${i === 4 || bold ? 'border-top:1px solid var(--border);font-weight:700' : ''}">
+      <span>${k}</span><span>${fmt(v, 0)} 원</span></p>`;
+  }).join('');
+}
+
+/* ===================================================================
+   SECTION 12: RENDERING — Devices
+   =================================================================== */
+function renderDevices() {
+  const D = getDaysInMonth();
+
+  // Desktop table
+  $('deviceTable').innerHTML = state.devices.map(d => `
+    <tr data-id="${d.id}">
+      <td><input type="text" data-k="name" value="${esc(d.name)}" aria-label="기기명"></td>
+      <td><input type="number" data-k="q" min="1" max="100" step="1" value="${d.q}" aria-label="수량"></td>
+      <td><input type="number" data-k="w" min="0" max="100000" step="0.1" value="${d.w}" aria-label="가동W"></td>
+      <td><input type="number" data-k="h" min="0" max="24" step="0.1" value="${d.h}" aria-label="시간/일"></td>
+      <td><input type="number" data-k="s" min="0" max="100000" step="0.1" value="${d.s}" aria-label="대기W"></td>
+      <td><input type="number" data-k="d" min="0" max="${D}" step="1" value="${Math.min(d.d, D)}" aria-label="사용일/월"></td>
+      <td><input type="number" data-k="cap" min="0" max="100" step="1" value="${d.cap}" aria-label="최대절감%"></td>
+      <td><input type="checkbox" data-k="cut" ${d.cut ? 'checked' : ''} aria-label="대기차단"></td>
+      <td><select data-k="necessity" aria-label="필수도">
+        <option value="essential" ${d.necessity === 'essential' ? 'selected' : ''}>필수</option>
+        <option value="normal" ${d.necessity === 'normal' ? 'selected' : ''}>일반</option>
+        <option value="optional" ${d.necessity === 'optional' ? 'selected' : ''}>선택</option>
+      </select></td>
+      <td style="font-weight:700;color:var(--green-700)">${fmt(energy(d))}</td>
+      <td><button class="btn-danger btn-sm" data-remove>삭제</button></td>
+    </tr>
+  `).join('') || `<tr><td colspan="11" class="muted" style="text-align:center;padding:20px">가전제품을 추가하거나 예시 가구를 불러오세요.</td></tr>`;
+
+  // Simple cards on every screen; advanced inputs are progressively disclosed.
+  const opened=new Set([...$('deviceCards').querySelectorAll('details[open]')].map(el=>el.closest('[data-id]').dataset.id));
+  $('deviceCards').innerHTML = state.devices.map(d => `
+    <div class="device-card-item" data-id="${d.id}">
+      <div class="device-card-header">
+        <strong><input aria-label="가전 이름" type="text" data-k="name" value="${esc(d.name)}" style="border:none;font-size:17px;font-weight:700;color:var(--green-800);padding:3px;width:100%"></strong>
+        <button class="btn-danger btn-sm" data-remove>삭제</button>
+      </div>
+      <div class="device-card-grid">
+        <label>몇 대 사용하나요? <input type="number" data-k="q" min="1" max="100" step="1" value="${d.q}"></label>
+        <label>하루 사용시간 (시간) <input type="number" data-k="h" min="0" max="24" step="0.1" value="${d.h}"></label>
+        <label>사용하는 날 (일/월) <input type="number" data-k="d" min="0" max="${D}" step="1" value="${Math.min(d.d,D)}"></label>
+        <label>소비전력 (W) <input type="number" data-k="w" min="0" max="100000" step="0.1" value="${d.w}"><span class="field-help">제품 표시값 또는 평균값</span></label>
+      </div>
+      <details class="device-advanced" ${opened.has(d.id)?'open':''}>
+        <summary>상세 설정 · 대기전력 및 절전 범위</summary>
+        <div class="device-card-grid">
+          <label>대기 소비전력 (W) <input type="number" data-k="s" min="0" max="100000" step="0.1" value="${d.s}"><span class="field-help">꺼져 있어도 소비하는 전력</span></label>
+          <label>최대 사용시간 감소 (%) <input type="number" data-k="cap" min="0" max="100" step="1" value="${d.cap}"><span class="field-help">줄여도 괜찮은 최대 비율</span></label>
+          <label>생활 필수도 <select data-k="necessity"><option value="essential" ${d.necessity==='essential'?'selected':''}>필수 · 사용시간 유지</option><option value="normal" ${d.necessity==='normal'?'selected':''}>일반</option><option value="optional" ${d.necessity==='optional'?'selected':''}>선택 · 먼저 절약</option></select></label>
+          <label class="check-field"><input type="checkbox" data-k="cut" ${d.cut?'checked':''}> 미사용 시 전원 차단 가능<small>필수 설비는 차단하지 마세요.</small></label>
+        </div>
+      </details>
+      <div class="device-card-kwh"><span>예상 월 사용량</span><strong data-device-kwh>${fmt(energy(d))} kWh</strong></div>
+    </div>`).join('') || '<div class="empty-devices">아직 등록된 가전이 없어요. 위에서 사용하는 가전을 골라 주세요.</div>';
+  renderDeviceProgress();
+}
+
+/* ===================================================================
+   SECTION 13: RENDERING — Analysis
+   =================================================================== */
+function renderDeviceProgress(){
+  $('device-count').textContent=state.devices.length?state.devices.length+'개의 가전이 등록되었어요.':'가전제품을 등록해 주세요';
+  $('device-total').textContent=state.devices.length?'등록한 가전 및 기타 사용량 합계: 월 '+fmt(totalEnergy())+' kWh (예상)':'기기를 추가하면 예상 전력량을 계산할 수 있어요.';
+  $('device-next').disabled=!state.devices.length;
+}
+function renderAnalysis() {
+  $('analysis-next').style.display=state.devices.length?'':'none';
+  if (state.devices.length === 0) {
+    $('analysisEmpty').style.display = '';
+    $('analysisContent').innerHTML = '';
+    return;
+  }
+  $('analysisEmpty').style.display = 'none';
+
+  const t = totalEnergy();
+  const devData = state.devices.map(d => ({
+    d,
+    total: energy(d),
+    active: activeEnergy(d),
+    standby: standbyEnergy(d),
+    saving: maxSaving(d)
+  })).filter(x => x.total > EPS);
+
+  // Top consumers
+  const byTotal = [...devData].sort((a, b) => b.total - a.total);
+  const byStandby = [...devData].filter(x => x.standby > EPS).sort((a, b) => b.standby - a.standby);
+  const bySaving = [...devData].filter(x => x.saving > EPS).sort((a, b) => b.saving - a.saving);
+  const totalSavable = devData.reduce((s, x) => s + x.saving, 0);
+  const savablePct = t > 0 ? totalSavable / t * 100 : 0;
+
+  let html = '<div class="metrics-grid" style="margin-bottom:20px">';
+
+  if (byTotal.length) {
+    html += metricCard('소비전력량 최다', esc(byTotal[0].d.name), fmt(byTotal[0].total) + ' kWh (' + fmt(byTotal[0].total / t * 100) + '%)');
+  }
+  if (byStandby.length) {
+    html += metricCard('대기전력 최다', esc(byStandby[0].d.name), fmt(byStandby[0].standby) + ' kWh');
+  }
+  if (bySaving.length) {
+    html += metricCard('절감 가능량 최대', esc(bySaving[0].d.name), '최대 ' + fmt(bySaving[0].saving) + ' kWh 절감 가능');
+  }
+  html += metricCard('전체 절감 가능 비율', fmt(savablePct) + ' %', '허용 범위 내 최대 ' + fmt(totalSavable) + ' kWh');
+  html += '</div>';
+
+  html += `<div class="card" style="box-shadow:none;margin:12px 0"><div class="card-header"><div><h3 style="margin:0">가전별 월간 전기 사용량</h3><p class="muted">전체 예상 사용량 ${fmt(t)} kWh · 예상 요금 ${fmt(calcBill(t).total,0)}원</p></div><button class="btn-primary btn-sm" onclick="navigateTo('planner')">절전 계획 만들기 →</button></div>`;
+  const rows=byTotal.map(x=>({name:x.d.name,value:x.total}));
+  if(state.extra>0)rows.push({name:'기타 사용량',value:state.extra});
+  rows.sort((a,b)=>b.value-a.value);
+  html+=rows.map(x=>`<div class="bar-row"><div class="bar-label"><span>${esc(x.name)}</span><span>${fmt(x.value)} kWh · ${fmt(t>0?x.value/t*100:0)}%</span></div><div class="bar-track"><div class="bar-fill" style="background:var(--green-600);width:${t>0?x.value/t*100:0}%"></div></div></div>`).join('') || '<p class="muted">현재 입력된 전력 사용량은 0 kWh입니다.</p>';
+  html+='</div>';
+  // Note: high consumption ≠ waste
+  html += `<div class="status-box status-info" style="margin-bottom:16px">
+    💡 소비전력량이 높다는 이유만으로 해당 제품을 낭비 요소로 단정할 수 없습니다. 사용 목적과 필수도를 함께 고려하세요.
+  </div>`;
+
+  // Per-device tips
+  html += '<h3 style="margin-top:16px">제품별 절전 행동</h3>';
+  for (const item of byTotal) {
+    const d = item.d;
+    if (!d.tips || d.tips.length === 0) continue;
+    html += `<div class="tip-card">
+      <div class="tip-title">${esc(d.name)} <span class="tag ${NECESSITY_COLORS[d.necessity]}">${NECESSITY_LABELS[d.necessity]}</span>
+        <span style="float:right;font-weight:400;font-size:12px;color:var(--text-400)">월 ${fmt(item.total)} kWh</span>
+      </div>
+      <ul>${d.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <p class="muted" style="margin-top:6px;font-size:12px">위 행동의 절감 효과는 사용 환경에 따라 다르며, 정량화할 근거가 충분하지 않은 경우 참고 정보로만 제공됩니다.</p>
+    </div>`;
+  }
+
+  $('analysisContent').innerHTML = html;
+}
+
+/* ===================================================================
+   SECTION 14: RENDERING — Planner
+   =================================================================== */
+function renderPlanner() {
+  const ready=state.devices.length>0;
+  $('planner-empty').style.display=ready?'none':'';
+  $('planner-main').style.display=ready?'':'none';
+  $('planner-guide').textContent='현재 가전 조건에서 최대 '+fmt(maxSavingRate())+'%까지 절약할 수 있어요. 원하는 목표를 정한 뒤 맞춤 계획 계산을 눌러주세요.';
+  $('strategy-help').textContent={comfort:'사용시간을 유지할 수 있는 대기전력 차단과 필수도가 낮은 기기부터 추천해요.',minDevice:'가능한 적은 종류의 가전을 조정하는 계획을 만들어요.',max:'허용한 범위에서 가능한 최대 절감량을 계산해요. 목표 슬라이더와는 별개입니다.'}[state.strategy];
+  renderExcludeDevices();
+  renderPlanResults();
+  renderManualMode();
+  renderSavingsSummary();
+}
+
+function renderExcludeDevices() {
+  if (state.devices.length === 0) {
+    $('excludeDevices').innerHTML = '';
+    return;
+  }
+  $('excludeDevices').innerHTML = `
+    <details>
+      <summary style="cursor:pointer;font-size:14px;font-weight:600;color:var(--text-500)">
+        ⚙️ 절전 대상에서 제외할 기기 (${state.excludedIds.length}개 제외)
+      </summary>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+        ${state.devices.map(d => `
+          <label style="display:inline-flex;align-items:center;gap:4px;font-size:13px;cursor:pointer">
+            <input type="checkbox" data-exclude="${d.id}" ${state.excludedIds.includes(d.id) ? 'checked' : ''}>
+            ${esc(d.name)}
+          </label>
+        `).join('')}
+      </div>
+    </details>
+  `;
+
+  $('excludeDevices').querySelectorAll('input[data-exclude]').forEach(cb => {
+    cb.addEventListener('change', e => {
+      const id = e.target.dataset.exclude;
+      if (e.target.checked) {
+        if (!state.excludedIds.includes(id)) state.excludedIds.push(id);
+      } else {
+        state.excludedIds = state.excludedIds.filter(x => x !== id);
+      }
+      if(planMode==='auto') runOptimize(); else plan=sanitizePlan();
+      renderPlanResults(); renderManualMode(); renderSavingsSummary();
+      $('excludeDevices').querySelector('summary').textContent='⚙️ 절전 대상에서 제외할 기기 ('+state.excludedIds.length+'개 제외)';
+      saveState();
+    });
+  });
+}
+
+function renderPlanResults() {
+  const t = totalEnergy();
+  const a = afterEnergy();
+  const delta = t - a;
+  const planDevices = state.devices.filter(d => plan[d.id] && (plan[d.id].r > 0 || plan[d.id].off));
+
+  renderPlanStatus();
+  if (planDevices.length === 0) {
+    $('planResults').innerHTML = '';
+    $('applyToManualBtn').style.display = 'none';
+    return;
+  }
+
+  $('applyToManualBtn').style.display = '';
+
+  let html = '<h3 style="margin-top:16px">' + (planMode==='manual'?'수동 절전 계획':'추천 절전 계획') + '</h3>';
+  html += '<div class="plan-result-grid">';
+  html += `<div class="plan-result-item"><div class="plan-result-label">목표 절감률</div><div class="plan-result-val">${planMode === 'auto' && state.strategy === 'max' ? '최대' : state.goal + '%'}</div></div>`;
+  html += `<div class="plan-result-item"><div class="plan-result-label">예상 달성 절감률</div><div class="plan-result-val">${t > 0 ? fmt(delta / t * 100) : '0'}%</div></div>`;
+  html += `<div class="plan-result-item"><div class="plan-result-label">최대 달성 가능</div><div class="plan-result-val">${fmt(maxSavingRate())}%</div></div>`;
+
+  const targetDelta = t * state.goal / 100;
+  const achieved = planMode === 'auto' && state.strategy === 'max' || delta >= targetDelta - EPS;
+  html += `<div class="plan-result-item"><div class="plan-result-label">목표 달성</div><div class="plan-result-val" style="color:${achieved ? 'var(--green-600)' : 'var(--warn)'}">${achieved ? '✅ 달성 가능' : '⚠️ 미달'}</div></div>`;
+  html += '</div>';
+
+  if (!achieved) {
+    const shortage = targetDelta - delta;
+    html += `<div class="status-box status-warning">현재 계획의 목표 대비 부족한 절감량: ${fmt(shortage)} kWh</div>`;
+  }
+
+  // Changed devices table
+  html += '<div style="margin-top:14px">';
+  for (const d of planDevices) {
+    const p = plan[d.id];
+    const before = energy(d);
+    const newH = d.h * (1 - p.r / 100);
+    const afterVal = energy(d, newH, p.off && d.cut);
+    const saving = before - afterVal;
+    const tips = d.tips || [];
+
+    html += `<div class="plan-device">
+      <div class="plan-device-header">
+        <span class="plan-device-name">${esc(d.name)} <span class="tag ${NECESSITY_COLORS[d.necessity]}">${NECESSITY_LABELS[d.necessity]}</span></span>
+        <span style="font-weight:700;color:var(--green-600)">-${fmt(saving)} kWh</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;font-size:13px">
+        <div><span class="muted">변경 전 사용시간</span><br><strong>${fmt(d.h, 1)}시간/일</strong></div>
+        <div><span class="muted">변경 후 사용시간</span><br><strong>${fmt(newH, 1)}시간/일</strong></div>
+        <div><span class="muted">가동시간 절감률</span><br><strong>${fmt(p.r)}%</strong></div>
+        <div><span class="muted">대기전력 차단</span><br><strong>${p.off && d.cut ? '✅ 차단' : '—'}</strong></div>
+      </div>
+      ${tips.length > 0 ? `<div style="margin-top:8px;font-size:12px;color:var(--text-500)"><strong>실천 행동:</strong> ${tips.map(t => esc(t)).join(' · ')}</div>` : ''}
+    </div>`;
+  }
+  html += '</div>';
+
+  $('planResults').innerHTML = html;
+}
+
+function renderPlanStatus() {
+  const el=$('planStatus');
+  if (!planMode) { el.innerHTML=''; return; }
+  const t=totalEnergy(), delta=t-afterEnergy(), target=t*state.goal/100;
+  let msg,kind='info';
+  if(t<=EPS) msg='분석할 전력 소비량이 없습니다.';
+  else if(planMode==='auto'&&state.strategy==='max') msg='허용 조건 내 최대 절감 계획입니다.';
+  else if(state.goal===0) {msg='목표 0%: 별도 절전 행동이 필요하지 않습니다.';kind='success';}
+  else if(delta>=target-EPS){msg='목표 충족 예상. 실제 절감량은 사용 환경에 따라 달라집니다.';kind='success';}
+  else {msg='목표 대비 '+fmt(target-delta)+' kWh 부족. '+(maxSavingRate()+EPS<state.goal?'현재 제약조건에서는 목표 달성이 어렵습니다.':'계획을 추가 조정할 수 있습니다.');kind='warning';}
+  el.innerHTML=`<div class="status-box status-${kind}">${msg}</div>`;
+}
+function renderManualMode(updateControls=true) {
+  if (state.devices.length === 0) {
+    $('manualDevices').innerHTML = '<div class="empty-state"><p>가전제품을 등록해 주세요.</p></div>';
+    $('manualResults').innerHTML = '';
+    return;
+  }
+
+  let html = '';
+  for (const d of state.devices) {
+    const p = plan[d.id] || { r: 0, off: false };
+    const before = energy(d);
+    const newH = d.h * (1 - p.r / 100);
+    const afterVal = energy(d, newH, p.off && d.cut);
+    const saving = before - afterVal;
+
+    html += `<div class="plan-device" data-plan="${d.id}">
+      <div class="plan-device-header">
+        <span class="plan-device-name">${esc(d.name)}
+          <span class="tag ${NECESSITY_COLORS[d.necessity]}">${NECESSITY_LABELS[d.necessity]}</span>
+        </span>
+        <span style="font-size:13px">${fmt(before)} → ${fmt(afterVal)} kWh
+          <strong style="color:var(--green-600)">(${saving > EPS ? '-' + fmt(saving) : '±0'})</strong>
+        </span>
+      </div>
+      <div class="plan-device-controls">
+        <div>
+          <div class="plan-slider-row">
+            <label style="white-space:nowrap;min-width:100px">가동시간 절감</label>
+            <input data-r type="range" min="0" max="${allowedCap(d,p.off || d.cut)}" step="any" value="${p.r}" ${allowedCap(d,p.off || d.cut)<=EPS ? 'disabled' : ''}>
+            <span class="plan-slider-val">${fmt(p.r)}%</span>
+          </div>
+        </div>
+        <div>
+          ${d.cut && !state.excludedIds.includes(d.id) ? `<label style="display:inline-flex;align-items:center;gap:4px"><input type="checkbox" data-off ${p.off ? 'checked' : ''}> 대기전력 차단</label>` : '<span class="muted" style="font-size:12px">대기차단 불가 또는 제외</span>'}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  if(updateControls) $('manualDevices').innerHTML = html;
+  else for(const el of $('manualDevices').querySelectorAll('[data-plan]')) {
+    const d=state.devices.find(x=>x.id===el.dataset.plan), p=plan[d.id]||{r:0,off:false};
+    const before=energy(d), after=energy(d,d.h*(1-p.r/100),p.off);
+    el.querySelector('.plan-device-header > span:last-child').textContent=fmt(before)+' → '+fmt(after)+' kWh ('+(before-after>EPS?'-'+fmt(before-after):'±0')+')';
+    el.querySelector('.plan-slider-val').textContent=fmt(p.r)+'%';
+  }
+
+  // Real-time updates
+  const t = totalEnergy();
+  const a = afterEnergy();
+  const bBefore = calcBill(t);
+  const bAfter = calcBill(a);
+  const delta = t - a;
+
+  $('manualResults').innerHTML = `<div class="plan-result-grid">
+    <div class="plan-result-item"><div class="plan-result-label">변경 전 전력량</div><div class="plan-result-val">${fmt(t)} kWh</div></div>
+    <div class="plan-result-item"><div class="plan-result-label">변경 후 전력량</div><div class="plan-result-val">${fmt(a)} kWh</div></div>
+    <div class="plan-result-item"><div class="plan-result-label">절감량</div><div class="plan-result-val">${fmt(delta)} kWh</div></div>
+    <div class="plan-result-item"><div class="plan-result-label">변경 전 요금</div><div class="plan-result-val">${fmt(bBefore.total, 0)}원</div></div>
+    <div class="plan-result-item"><div class="plan-result-label">변경 후 요금</div><div class="plan-result-val">${fmt(bAfter.total, 0)}원</div></div>
+    <div class="plan-result-item"><div class="plan-result-label">요금 절감액</div><div class="plan-result-val">${fmt(bBefore.total - bAfter.total, 0)}원</div></div>
+    <div class="plan-result-item"><div class="plan-result-label">변경 전 탄소</div><div class="plan-result-val">${fmt(carbonEmission(t))} kg</div></div>
+    <div class="plan-result-item"><div class="plan-result-label">변경 후 탄소</div><div class="plan-result-val">${fmt(carbonEmission(a))} kg</div></div>
+  </div>
+  <div class="progress-wrap">
+    <div style="font-size:13px;font-weight:600;margin-bottom:4px">목표 달성률 (${state.goal}% 목표)</div>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width:${state.goal > 0 ? Math.max(0,Math.min(100, (t > 0 ? delta / t * 100 : 0) / state.goal * 100)) : 100}%"></div>
+      <span class="progress-label">${t > 0 && state.goal > 0 ? fmt(Math.min(100, delta / t * 100 / state.goal * 100)) + '%' : state.goal===0?'100%':'—'}</span>
+    </div>
+  </div>`;
+
+  $('manualStatus').innerHTML = '';
+}
+
+function renderSavingsSummary() {
+  $('plan-save').disabled=!planMode || !state.devices.length;
+  const t = totalEnergy();
+  const a = afterEnergy();
+  const delta = t - a;
+  const bBefore = calcBill(t);
+  const bAfter = calcBill(a);
+
+  $('savingsSummary').innerHTML = `
+    <div class="plan-result-item"><div class="plan-result-label">월 절감량</div><div class="plan-result-val">${fmt(delta)} kWh</div></div>
+    <div class="plan-result-item"><div class="plan-result-label">절감률</div><div class="plan-result-val">${t > 0 ? fmt(delta / t * 100) : '0'}%</div></div>
+    <div class="plan-result-item"><div class="plan-result-label">예상 요금 절감</div><div class="plan-result-val">${fmt(bBefore.total - bAfter.total, 0)}원</div></div>
+    <div class="plan-result-item"><div class="plan-result-label">변경 후 요금</div><div class="plan-result-val">${fmt(bAfter.total, 0)}원</div></div>
+    <div class="plan-result-item"><div class="plan-result-label">탄소 감축량</div><div class="plan-result-val">${fmt(carbonEmission(delta))} kg</div></div>
+  `;
+}
+
+/* ===================================================================
+   SECTION 15: RENDERING — Records
+   =================================================================== */
+function renderRecords() {
+  if (state.history.length === 0) {
+    $('recordsList').innerHTML = `<div class="empty-state" style="padding:24px"><div class="empty-icon">📝</div><h3>아직 기록이 없습니다</h3><p>절전 계획을 세운 뒤 "현재 계획 저장" 버튼을 눌러 기록하세요.</p></div>`;
+    return;
+  }
+
+  $('recordsList').innerHTML = state.history.map((rec, i) => {
+    const hasDetails = rec.devices && rec.planDetails;
+    return `<div class="record-card">
+      <div class="record-header">
+        <div>
+          <strong>기록 #${state.history.length - i}</strong>
+          <span class="record-meta"> · ${esc(rec.date)} · 분석 월: ${esc(rec.month || '-')}</span>
+        </div>
+        <div style="display:flex;gap:6px">
+          ${hasDetails ? `<button class="btn-secondary btn-sm" data-record-detail="${i}">상세 보기</button>` : ''}
+          ${hasDetails ? `<button class="btn-secondary btn-sm" data-record-load="${i}">불러오기</button>` : ''}
+          <button class="btn-danger btn-sm" data-record-delete="${i}">삭제</button>
+        </div>
+      </div>
+      <div class="record-stats">
+        <div class="record-stat"><div class="stat-val">${fmt(rec.delta)} kWh</div><div class="stat-label">예상 절감량</div></div>
+        <div class="record-stat"><div class="stat-val">${fmt(rec.money, 0)}원</div><div class="stat-label">예상 요금 절감</div></div>
+        <div class="record-stat"><div class="stat-val">${fmt(rec.carbonSaved || 0)} kg</div><div class="stat-label">예상 탄소 감축</div></div>
+        <div class="record-stat"><div class="stat-val">${rec.goalPct ?? '-'}%</div><div class="stat-label">목표 절감률</div></div>
+        <div class="record-stat"><div class="stat-val">${rec.achievedPct ?? '-'}%</div><div class="stat-label">예상 절감률</div></div>
+      </div>
+      <div id="record-detail-${i}" style="display:none"></div>
+    </div>`;
+  }).join('');
+}
+
+function showRecordDetail(idx) {
+  const rec = state.history[idx];
+  const el = $('record-detail-' + idx);
+  if (!el || !rec.planDetails) return;
+
+  if (el.style.display !== 'none') {
+    el.style.display = 'none';
+    return;
+  }
+
+  let html = '<div style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px">';
+  html += '<h3>저장된 가전제품 구성 및 절전 계획</h3>';
+
+  for (const pd of rec.planDetails) {
+    html += `<div style="padding:6px 0;border-bottom:1px solid #f0ede8;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px">
+      <span><strong>${esc(pd.name)}</strong> (${pd.q}대)</span>
+      <span>가동시간 절감 ${fmt(pd.r || 0)}% · 대기차단 ${pd.off ? '✅' : '—'} · 절감 ${fmt(pd.saving)} kWh</span>
+    </div>`;
+  }
+
+  html += '<p class="muted" style="margin-top:8px">이 기록은 예상 절감 계획이며 실제 측정 성과가 아닙니다.</p></div>';
+  el.innerHTML = html;
+  el.style.display = '';
+}
+
+function loadRecord(idx) {
+  const rec = state.history[idx];
+  if (!rec || !rec.devices) {
+    alert('이 기록에는 불러올 수 있는 가전제품 데이터가 없습니다.');
+    return;
+  }
+  if (!confirm('현재 가전제품 목록과 절전 계획을 이 기록의 내용으로 교체할까요?')) return;
+
+  state.devices=rec.devices.map(normalizeDevice);
+  state.month=rec.month||state.month;
+  for(const k of ['voltage','extra','carbon','strategy']) if(rec[k]!==undefined) state[k]=rec[k];
+  if(rec.goalPct!==undefined) state.goal=rec.goalPct;
+  state.excludedIds=[...(rec.excludedIds||[])];
+  clearPlan();
+  for(const [i,pd] of (rec.planDetails||[]).entries()) if(state.devices[i]) putAction(state.devices[i],pd);
+  planMode='manual';
+  saveState(); navigateTo('planner');
+}
+
+
+/* ===================================================================
+   SECTION 16: SYNC & RENDER ALL
+   =================================================================== */
+function syncSettings() {
+  $('month').value = state.month;
+  $('voltage').value = state.voltage;
+  $('extra').value = state.extra;
+  $('carbon').value = state.carbon;
+  $('goal').value = state.goal;
+  $('goalText').textContent = state.goal + '%';
+  $('strategy').value = state.strategy;
+}
+
+function renderAll() {
+  syncSettings();
+  document.querySelectorAll('.journey [data-step]').forEach(el=>{
+    if(el.dataset.step===currentPage)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+  });
+  plan=sanitizePlan();
+  if (currentPage === 'home') renderHome();
+  if (currentPage === 'devices') renderDevices();
+  if (currentPage === 'analysis') renderAnalysis();
+  if (currentPage === 'planner') renderPlanner();
+  if (currentPage === 'records') renderRecords();
+  saveState();
+}
+
+/* ===================================================================
+   SECTION 17: EVENT HANDLERS
+   =================================================================== */
+
+// Settings changes
+['month', 'voltage', 'extra', 'carbon'].forEach(k => {
+  $(k).addEventListener('change', () => {
+    if (k === 'month' || k === 'voltage') state[k] = $(k).value;
+    else state[k] = clamp($(k).value, 0, k === 'carbon' ? 5 : 100000);
+    if (!validMonth(state.month)) state.month=defaultMonth;
+    clearPlan();
+    $('planStatus').innerHTML = '';
+    renderAll();
+  });
+});
+
+// Goal slider
+$('goal').addEventListener('input', () => {
+  $('goalText').textContent = $('goal').value + '%';
+});
+$('goal').addEventListener('change', () => {
+  state.goal = clamp($('goal').value, 0, 50);
+  if(planMode==='auto') runOptimize();
+  renderAll();
+});
+
+// Strategy
+$('strategy').addEventListener('change', () => {
+  state.strategy = $('strategy').value;
+  if(planMode==='auto') runOptimize();
+  renderAll();
+});
+
+// Preset select
+$('preset').innerHTML = PRESETS.map((p, i) => `<option value="${i}">${p[0]}</option>`).join('');
+$('quick-add').innerHTML=[0,1,2,5,6,14].map(i=>`<button type="button" data-quick="${i}">+ ${PRESETS[i][0]}</button>`).join('');
+$('quick-add').addEventListener('click',e=>{const b=e.target.closest('[data-quick]');if(!b)return;$('preset').value=b.dataset.quick;$('addBtn').click();});
+
+// Add device
+$('addBtn').addEventListener('click', () => {
+  if(state.devices.length>=300){alert('최대 300개 기기를 등록할 수 있습니다.');return;}
+  state.devices.push(makeDevice(PRESETS[$('preset').value]));
+  clearPlan();
+  renderAll();
+});
+
+// Custom device
+$('customBtn').addEventListener('click', () => {
+  if(state.devices.length>=300){alert('최대 300개 기기를 등록할 수 있습니다.');return;}
+  state.devices.push(makeDevice(['사용자 기기', 100, 1, 0, 0, false, 'normal', []]));
+  clearPlan();
+  renderAll();
+});
+
+// Demo
+function loadDemo() {
+  if (state.devices.length && !confirm('현재 기기 목록을 예시로 교체할까요?')) return;
+  state.excludedIds=[];
+  state.devices = [0, 1, 2, 3, 4, 5, 6, 9, 13].map(i => makeDevice(PRESETS[i]));
+  state.devices[5].q = 5; // LED 조명 5개
+  state.devices[6].d = 12; // 세탁기 월 12일
+  clearPlan();
+  renderAll();
+}
+$('demoBtn').addEventListener('click', loadDemo);
+
+// Device table changes (desktop)
+$('deviceTable').addEventListener('change', handleDeviceChange);
+$('deviceTable').addEventListener('click', handleDeviceRemove);
+
+// Device cards changes (mobile)
+$('deviceCards').addEventListener('change', handleDeviceChange);
+$('deviceCards').addEventListener('click', handleDeviceRemove);
+
+function handleDeviceChange(e) {
+  const k = e.target.dataset.k;
+  const container = e.target.closest('[data-id]');
+  if (!container || !k) return;
+  const d = state.devices.find(d => d.id === container.dataset.id);
+  if (!d) return;
+
+  if (k === 'name') d.name = e.target.value.trim().slice(0,80)||'기기';
+  else if (k === 'cut') d.cut = e.target.checked;
+  else if (k === 'necessity') d.necessity = e.target.value;
+  else d[k] = clamp(e.target.value, +e.target.min, +e.target.max);
+
+  if (['q', 'd'].includes(k)) d[k] = Math.round(d[k]);
+  if(planMode==='auto') runOptimize(); else plan=sanitizePlan();
+  $('planStatus').innerHTML = '';
+  if(currentPage==='devices'){
+    if(k==='cut')e.target.checked=d.cut;else e.target.value=k==='d'?Math.min(d.d,getDaysInMonth()):d[k];
+    const card=$('deviceCards').querySelector('[data-id="'+d.id+'"]');
+    if(card)card.querySelector('[data-device-kwh]').textContent=fmt(energy(d))+' kWh';
+    renderDeviceProgress();saveState();
+  }else renderAll();
+}
+
+function handleDeviceRemove(e) {
+  if (!e.target.hasAttribute('data-remove')) return;
+  const container = e.target.closest('[data-id]');
+  if (!container) return;
+  const id = container.dataset.id;
+  state.devices = state.devices.filter(d => d.id !== id);
+  state.excludedIds=state.excludedIds.filter(x=>x!==id);
+  if(planMode==='auto') runOptimize(); else plan=sanitizePlan();
+  renderAll();
+}
+
+// Optimize button
+$('optimizeBtn').addEventListener('click', () => { runOptimize(); renderAll(); });
+
+
+// Clear plan
+$('clearPlanBtn').addEventListener('click', () => {
+  clearPlan();
+  $('planStatus').innerHTML = '';
+  renderAll();
+});
+
+// Apply to manual
+$('applyToManualBtn').addEventListener('click', () => {
+  currentTab = 'manual';
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'manual'));
+  $('tab-auto').style.display = 'none';
+  $('tab-manual').style.display = '';
+  renderManualMode();
+});
+
+// Tab switching
+document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentTab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === currentTab));
+    $('tab-auto').style.display = currentTab === 'auto' ? '' : 'none';
+    $('tab-manual').style.display = currentTab === 'manual' ? '' : 'none';
+    if (currentTab === 'manual') renderManualMode();
+  });
+});
+
+// Manual mode slider/checkbox changes
+$('manualDevices').addEventListener('input', e => {
+  if(!e.target.hasAttribute('data-r')) return;
+  const d=state.devices.find(x=>x.id===e.target.closest('[data-plan]')?.dataset.plan);
+  if(!d) return;
+  planMode='manual';
+  putAction(d,{r:Number(e.target.value),off:plan[d.id]?.off===true || (d.cut && d.w<=d.s && Number(e.target.value)>0)});
+  const box=e.target.closest('[data-plan]').querySelector('[data-off]'); if(box) box.checked=plan[d.id]?.off===true;
+  renderManualMode(false); renderPlanResults(); renderSavingsSummary(); saveState();
+});
+$('manualDevices').addEventListener('change', e => {
+  if(!e.target.hasAttribute('data-off')) return;
+  const d=state.devices.find(x=>x.id===e.target.closest('[data-plan]')?.dataset.plan);
+  if(!d) return;
+  planMode='manual';
+  putAction(d,{r:plan[d.id]?.r||0,off:e.target.checked});
+  renderManualMode(); renderPlanResults(); renderSavingsSummary(); saveState();
+});
+
+
+// Record current plan
+$('recordBtn').addEventListener('click', () => {
+  if(!planMode || !state.devices.length){alert('먼저 절전 플래너에서 계획을 만들어 주세요.');return;}
+  const t = totalEnergy();
+  const a = afterEnergy();
+  const delta = t - a;
+  const bBefore = calcBill(t);
+  const bAfter = calcBill(a);
+
+  const planDetails = state.devices.map(d => {
+    const p = plan[d.id] || { r: 0, off: false };
+    const before = energy(d);
+    const newH = d.h * (1 - p.r / 100);
+    const afterVal = energy(d, newH, p.off && d.cut);
+    return {
+      id: d.id, name: d.name, q: d.q, w: d.w, h: d.h, s: d.s, d: d.d,
+      necessity: d.necessity, cut: d.cut, cap: d.cap,
+      r: p.r, off: p.off,
+      saving: Math.round((before - afterVal) * 1000) / 1000,
+      tips: d.tips
+    };
+  });
+
+  state.history.unshift({
+    date: new Date().toLocaleString('ko-KR'),
+    month: state.month,
+    voltage:state.voltage, extra:state.extra, carbon:state.carbon, strategy:state.strategy, excludedIds:[...state.excludedIds],
+    devices: state.devices.map(d => ({ ...d })),
+    goalPct: state.goal,
+    achievedPct: t > 0 ? Math.round(delta / t * 1000) / 10 : 0,
+    delta: Math.round(delta * 1000) / 1000,
+    money: bBefore.total - bAfter.total,
+    carbonSaved: Math.round(carbonEmission(delta) * 1000) / 1000,
+    planDetails
+  });
+  state.history = state.history.slice(0, 100);
+  saveState();
+  renderRecords();
+  alert('절전 계획이 저장되었습니다.');
+});
+
+// Record interactions
+$('recordsList').addEventListener('click', e => {
+  const detailBtn = e.target.closest('[data-record-detail]');
+  if (detailBtn) {
+    showRecordDetail(+detailBtn.dataset.recordDetail);
+    return;
+  }
+  const loadBtn = e.target.closest('[data-record-load]');
+  if (loadBtn) {
+    loadRecord(+loadBtn.dataset.recordLoad);
+    return;
+  }
+  const deleteBtn = e.target.closest('[data-record-delete]');
+  if (deleteBtn) {
+    if (!confirm('이 기록을 삭제할까요?')) return;
+    state.history.splice(+deleteBtn.dataset.recordDelete, 1);
+    saveState();
+    renderRecords();
+  }
+});
+
+// Export
+$('exportBtn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(snapshot(), null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'power-guardian-backup.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// Import
+$('importFile').addEventListener('change', async e => {
+  try {
+    const f = e.target.files[0];
+    if (!f) return;
+    const text = await f.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      alert('JSON 형식이 올바르지 않습니다.');
+      return;
+    }
+
+    // Validate the entire backup before mutating any current state.
+    const prepared=prepareState(data);
+    if (!confirm('현재 데이터를 백업 내용으로 교체할까요?')) return;
+    commitState(prepared);
+
+
+    renderAll();
+    navigateTo('home');
+    alert('데이터를 성공적으로 복원했습니다.');
+  } catch (err) {
+    alert('백업 파일을 읽을 수 없습니다: ' + err.message);
+  } finally {
+    e.target.value = '';
+  }
+});
+
+// Reset all
+$('resetBtn').addEventListener('click', () => {
+  if (!confirm('모든 데이터(가전제품, 절전 계획, 기록)를 초기화할까요?\n이 작업은 되돌릴 수 없습니다.')) return;
+  if (!confirm('정말로 전체 초기화를 진행할까요?')) return;
+  state = {
+    month: defaultMonth, voltage: 'low', extra: 0, carbon: DEFAULT_CARBON,
+    goal: 10, strategy: 'comfort', devices: [], history: [], excludedIds: [], version: 2
+  };
+  clearPlan();
+  try { localStorage.removeItem(V1_KEY); } catch(e) {}
+  saveState();
+  renderAll();
+  alert('초기화되었습니다.');
+});
+
+/* ===================================================================
+   SECTION 18: INITIAL RENDER
+   =================================================================== */
+renderAll();
+
+</script>
+</body>
+</html>
